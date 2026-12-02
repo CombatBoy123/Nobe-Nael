@@ -1,0 +1,17 @@
+{
+  "name": "nobe-nael-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NOBE NAEL OÜ koduleht: staatiline üheleheline sait",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs dist 4420"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.0",
+    "tailwindcss": "3.4.19"
+  }
+}

@@ -1,0 +1,38 @@
+# NOBE NAEL OÜ koduleht
+
+Static one-page site. Source is `src/`, deployable output is `dist/`.
+
+## Commands
+
+```
+npm install        # once
+npm run dev        # http://127.0.0.1:4421: Tailwind watch + local server, edit src/ and reload
+npm run build      # writes dist/: compiled CSS inlined into index.html, fonts in dist/fonts
+npm run preview    # http://127.0.0.1:4420: serves dist/
+```
+
+Deploy by uploading the contents of `dist/` (`index.html` + `fonts/`) to any static host.
+
+## What the build guarantees
+
+- No third-party requests: Tailwind is compiled (v3.4), Inter and Plus Jakarta Sans are self-hosted
+  variable fonts (latin + latin-ext, so õ ä ö ü š ž render in the brand fonts). OFL licences ship in `dist/fonts/`.
+- The build fails if `cdn.tailwindcss.com` or Google Fonts URLs reappear, or if a referenced font file is missing.
+- HTML comments (the `[MISSING_ASSET]` / `[INTEGRATION_SLOT]` notes) are stripped from `dist/`, but stay in `src/index.html`.
+
+## Before go-live
+
+1. Replace the mock `submitQuote()` in `src/index.html` (search `INTEGRATION_SLOT: Form Backend`) with a real
+   endpoint, and delete its `console.info` line: it prints the visitor's contact details.
+2. Resolve the remaining `[MISSING_ASSET: …]` in `src/index.html`: favicon, privacy policy text, minimum fee,
+   €/km rate, social links, and ideally vector (SVG) versions of the logo and mascot.
+3. Have the client confirm the copy flagged during the build (insurance wording, "Levinuim valik", "+ km").
+4. The site is assumed to live at `https://www.nobenael.ee/` (og:image and JSON-LD use absolute URLs). Change them if not.
+
+## Images
+
+`src/img/` was generated from the client's asset pack (`Partnerid.pdf`): logo, mascot and slogan with transparent
+backgrounds, the five partner logos cut from one screenshot, and WebP photos (4:3 gallery crops, full-size lightbox
+versions, hero in three widths). To swap a photo, keep the file names and sizes or update the `srcset`/`width`/`height`
+attributes. The Facebook reviews load only after the visitor clicks "Näita arvustusi"; their list and measured card
+heights are in `FB_REVIEWS` in the page script.
