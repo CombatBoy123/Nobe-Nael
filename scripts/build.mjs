@@ -45,10 +45,18 @@ if (linkCount !== 1) fail(`expected exactly one ${STYLESHEET_LINK} in src/index.
 
 // One left-to-right pass: whichever starts first wins, so a comment that merely
 // mentions "<script>" is removed, while script/style contents are kept untouched.
-const html = source
+let html = source
   .replace(STYLESHEET_LINK, () => `<style>${css}</style>`)
   .replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>/gi, (m) => (m.startsWith('<!--') ? '' : m))
   .replace(/\n[ \t]*(?:\n[ \t]*)+\n/g, '\n\n');
+
+// SITE_NOINDEX=1 (set by the GitHub Pages demo workflow) keeps the demo copy out of search engines.
+const noindex = process.env.SITE_NOINDEX === '1';
+if (noindex) {
+  const charset = '<meta charset="UTF-8">';
+  if (!html.includes(charset)) fail(`SITE_NOINDEX needs ${charset} in the page head`);
+  html = html.replace(charset, `${charset}\n  <meta name="robots" content="noindex, nofollow">`);
+}
 
 // 5. Guards: no third-party asset hosts, every local font/file reference resolves
 const forbidden = html.match(FORBIDDEN);
@@ -73,7 +81,7 @@ const imgBytes = imgFiles.reduce((sum, f) => sum + statSync(join(distDir, f)).si
 writeFileSync(join(distDir, 'index.html'), html);
 
 // 6. Report
-console.log('\n✔ dist/ built');
+console.log(`\n✔ dist/ built${noindex ? ' (noindex demo build)' : ''}`);
 console.log(`  index.html  ${kb(Buffer.byteLength(html))} (gzip ${kb(gzipSync(html).length)}), inline CSS ${kb(Buffer.byteLength(css))}`);
 for (const name of fonts) {
   console.log(`  fonts/${name}  ${kb(statSync(join(distDir, 'fonts', name)).size)}`);
