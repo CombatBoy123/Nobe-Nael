@@ -28,8 +28,8 @@ skip it. The quote form there is still the mock: it shows the confirmation but s
 
 1. Replace the mock `submitQuote()` in `src/index.html` (search `INTEGRATION_SLOT: Form Backend`) with a real
    endpoint, and delete its `console.info` line: it prints the visitor's contact details.
-2. Resolve the remaining `[MISSING_ASSET: …]` in `src/index.html`: favicon, privacy policy text, minimum fee,
-   €/km rate, social links, and ideally vector (SVG) versions of the logo and mascot.
+2. Resolve the remaining `[MISSING_ASSET: …]` in `src/index.html`: favicon, privacy policy text, whether the
+   van is included in the loader hourly rates, social links, and ideally vector (SVG) versions of the logo and mascot.
 3. Have the client confirm the copy flagged during the build (insurance wording, "Levinuim valik", "+ km").
 4. The site is assumed to live at `https://www.nobenael.ee/` (og:image and JSON-LD use absolute URLs). Change them if not.
 

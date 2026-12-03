@@ -215,7 +215,7 @@
             <div class="relative flex h-full w-full flex-col overflow-hidden rounded-xl bg-paper">
               <img src="img/hero-kolijad-960.webp" srcset="img/hero-kolijad-640.webp 640w, img/hero-kolijad-960.webp 960w, img/hero-kolijad-1280.webp 1280w" sizes="(min-width: 1280px) 480px, (min-width: 1024px) 38vw, calc(100vw - 2rem)" width="1280" height="1700" alt="NOBE NAEL kolijad laadivad mööblit bränditud kaubiku juures" fetchpriority="high" decoding="async" class="min-h-0 w-full flex-1 object-cover object-[50%_62%]">
               <figcaption class="relative bg-ink px-4 py-3 text-[13px] leading-[1.45] text-zinc-50 sm:px-5">
-                <span class="font-semibold text-lemon">NOBE NAEL kaubaveoauto</span> · <span class="whitespace-nowrap tabular-nums">E–R 9.00–19.00</span> <span class="whitespace-nowrap">(L–P kokkuleppel)</span>
+                <span class="font-semibold text-lemon">NOBE NAEL kolimisteenus</span> · <span class="whitespace-nowrap tabular-nums">E–R 9.00–19.00</span> <span class="whitespace-nowrap">(L–P kokkuleppel)</span>
               </figcaption>
             </div>
           </figure>
@@ -424,10 +424,10 @@
             </div>
             <div class="md:px-6">
               <dt class="flex items-center gap-2 text-sm font-semibold text-ink"><svg class="ic h-[18px] w-[18px] text-ochre" aria-hidden="true"><use href="#i-route"/></svg>Miinimumtasu ja sõit linnast väljas</dt>
-              <!-- [MISSING_ASSET: Insert verified numeric Miinimumtasu, Linnast väljas €/km rate, and confirm whether moving van is included in loader hourly rates] -->
+              <!-- [MISSING_ASSET: Confirm whether the moving van is included in the loader hourly rates] -->
               <dd class="mt-2 space-y-1.5 text-[15px] leading-[1.55] text-body">
-                <span class="block">Miinimumtasu: <span class="inline-flex items-center rounded border border-dashed border-signal-edge/60 bg-tint px-1.5 text-[13px] font-semibold text-ochre" data-missing-asset="miinimumtasu">Täpsustamisel — küsi pakkumisel</span></span>
-                <span class="block">Linnast väljas: <span class="inline-flex items-center rounded border border-dashed border-signal-edge/60 bg-tint px-1.5 text-[13px] font-semibold text-ochre" data-missing-asset="km-rate">€/km hind täpsustamisel</span></span>
+                <span class="block">Miinimumtasu: <strong class="font-semibold text-ink">1 tunni hind vastavalt paketile</strong></span>
+                <span class="block">Linnast väljas: <strong class="whitespace-nowrap font-semibold tabular-nums text-ink">1 €/km</strong></span>
               </dd>
             </div>
             <div class="md:pl-6">
@@ -682,7 +682,7 @@
                 </button>
               </h3>
               <div id="faq-a1" role="region" aria-labelledby="faq-q1" class="acc-panel" data-open="true">
-                <div><p class="px-6 pb-6 text-body">Hinnakirjas toodud tunnihinnad (1 laadija <span class="whitespace-nowrap tabular-nums">30 €/h</span>, 2 laadijat <span class="whitespace-nowrap tabular-nums">50 €/h</span>, 3 laadijat <span class="whitespace-nowrap tabular-nums">75 €/h</span>, tõstukiga veoauto <span class="whitespace-nowrap tabular-nums">50 €/h</span>) on ilma käibemaksuta — hindadele lisandub käibemaks. Alates teisest tunnist arvestatakse tööaega täpselt 15 minuti sammuga. Täpse miinimumtasu ja sõiduki arvestuse kinnitame alati päringule vastates.</p></div>
+                <div><p class="px-6 pb-6 text-body">Hinnakirjas toodud tunnihinnad (1 laadija <span class="whitespace-nowrap tabular-nums">30 €/h</span>, 2 laadijat <span class="whitespace-nowrap tabular-nums">50 €/h</span>, 3 laadijat <span class="whitespace-nowrap tabular-nums">75 €/h</span>, tõstukiga veoauto <span class="whitespace-nowrap tabular-nums">50 €/h</span>) on ilma käibemaksuta — hindadele lisandub käibemaks. Alates teisest tunnist arvestatakse tööaega täpselt 15 minuti sammuga. Miinimumtasu on ühe tunni hind vastavalt valitud paketile ja sõit linnast väljas maksab 1 €/km. Sõiduki arvestuse kinnitame alati päringule vastates.</p></div>
               </div>
             </li>
             <li class="rounded-xl border border-line bg-white shadow-sm">
@@ -941,6 +941,38 @@
               <p class="tabular-nums">KMKR: EE102001460</p>
             </div>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 9B — FACEBOOK PAGE FEED (click-to-load)
+         Page address from the client's own site (nobenael.ee). Nothing is requested from Facebook
+         until the visitor presses the button; the loader is FB_PAGE_URL in the script below.
+         ============================================================ -->
+    <section id="facebook" class="section-y border-t border-hairline bg-cream" aria-labelledby="facebook-title">
+      <div class="container-x">
+        <div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5" data-reveal>
+            <p class="eyebrow">FACEBOOK</p>
+            <h2 id="facebook-title" class="h2 mt-3">Nobe Nael Facebookis</h2>
+            <p class="lead mt-4">Vaata meie viimaseid postitusi ja töid Facebookis.</p>
+            <a href="https://www.facebook.com/nobenael/" class="link-action mt-4" target="_blank" rel="noopener">Ava Facebooki leht <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div id="fb-page-feed" class="lg:col-span-7" data-reveal>
+            <div id="fb-page-consent" class="flex flex-col items-start gap-5 rounded-xl border border-line bg-white p-6 sm:p-8">
+              <div class="flex items-start gap-4">
+                <span class="icon-tile"><svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-message"/></svg></span>
+                <div>
+                  <h3 class="font-display text-[17px] font-bold text-ink">Postitused Facebookist</h3>
+                  <p class="mt-1.5 max-w-[62ch] text-sm leading-[1.55] text-body">Postitused kuvatakse otse Facebookist. Kui need avad, laadib leht sisu Facebooki serverist ja Facebook võib Sinu brauserisse küpsiseid salvestada.</p>
+                </div>
+              </div>
+              <button type="button" id="fb-page-load" class="btn btn-outline">Näita postitusi</button>
+            </div>
+            <div id="fb-page-frame" class="outline-none" aria-label="Nobe Naeli Facebooki postitused" hidden></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1460,6 +1492,31 @@
       });
       fbList.tabIndex = -1;
       fbList.focus({ preventScroll: true });
+    });
+
+    /* ---------- Facebook page feed (click-to-load) ----------
+       Page address from the client's own site (nobenael.ee). Nothing loads from Facebook before the click.
+       Facebook's page plugin renders 180–500 px wide. */
+    const FB_PAGE_URL = 'https://www.facebook.com/nobenael';
+    const FB_PAGE_HEIGHT = 640;
+    const fbPageFrame = $('#fb-page-frame');
+    $('#fb-page-load')?.addEventListener('click', () => {
+      $('#fb-page-consent').hidden = true;
+      fbPageFrame.hidden = false;
+      const width = Math.max(180, Math.min(500, Math.floor(fbPageFrame.clientWidth)));
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(FB_PAGE_URL)
+        + '&tabs=timeline&width=' + width + '&height=' + FB_PAGE_HEIGHT
+        + '&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false&locale=et_EE';
+      iframe.width = String(width);
+      iframe.height = String(FB_PAGE_HEIGHT);
+      iframe.title = 'Nobe Nael Facebookis';
+      iframe.setAttribute('scrolling', 'no');
+      iframe.setAttribute('allow', 'encrypted-media; picture-in-picture; web-share');
+      iframe.className = 'mx-auto block max-w-full rounded-lg border-0 bg-white';
+      fbPageFrame.append(iframe);
+      fbPageFrame.tabIndex = -1;
+      fbPageFrame.focus({ preventScroll: true });
     });
 
     const privacyDialog = $('#privacy-dialog');
