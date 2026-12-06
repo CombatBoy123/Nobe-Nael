@@ -162,17 +162,19 @@
             <svg class="ic h-3.5 w-3.5" aria-hidden="true"><use href="#i-pin"/></svg>
             TARTU · TARTUMAA · KOGU EESTI
           </p>
-          <h1 id="hero-title" class="mt-5 font-display text-[2.125rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink md:text-[length:clamp(2.5rem,4.2vw,3.5rem)]">Veo- ja kolimisteenus Tartus ja kaugemal</h1>
-          <p class="mt-5 max-w-[60ch] text-base leading-[1.6] text-body md:text-[1.0625rem]">Kogemustega kolijad, professionaalne kolimistehnika ja kuni <span class="whitespace-nowrap tabular-nums">3200 kg</span> kandevõimega tõstukauto nii eraisikutele kui ettevõtetele. Läbipaistev tunnihind alates <span class="whitespace-nowrap tabular-nums">30 €/h</span> + km.</p>
+          <h1 id="hero-title" class="mt-5 font-display text-[2.125rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink md:text-[length:clamp(2.5rem,4.2vw,3.5rem)]">Muretu veo- ja kolimisteenus Tartus ja üle Eesti</h1>
+          <p class="mt-5 max-w-[60ch] text-base leading-[1.6] text-body md:text-[1.0625rem]">Meie pakime, laadime ja transpordime kindlustatult – sina ei pea midagi tõstma ega kaubikut eraldi rentima. Enim tellitud täisteenus (2 laadijat + kaubik) maksab <strong class="whitespace-nowrap font-semibold tabular-nums text-ink">50 €/h + km</strong>, alates 2. tunnist 15 minuti täpsusega.</p>
+          <p class="mt-3 text-sm leading-[1.5] text-muted">Väiksemad veod alates <span class="whitespace-nowrap tabular-nums">30 €/h</span> + km · Tõstukauto kuni <span class="whitespace-nowrap tabular-nums">3200 kg / 1600 kg</span> tõste</p>
 
           <form id="hero-quote" class="mt-8 rounded-2xl border border-line bg-white p-5 shadow-md sm:p-6" aria-labelledby="hero-quote-title" novalidate>
-            <p id="hero-quote-title" class="font-display text-lg font-bold text-ink">Alusta tasuta hinnapäringut</p>
-            <div class="mt-4 grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+            <p id="hero-quote-title" class="font-display text-lg font-bold text-ink">Küsi tasuta hinnapakkumist</p>
+            <!-- One field per row: the default option "Kolimine (2 laadijat + kaubik – 50 €/h + km)" needs ~390 px -->
+            <div class="mt-4 grid gap-4">
               <div>
                 <label for="hero-service" class="field-label">Millist teenust vajad?</label>
                 <select id="hero-service" name="service" class="field">
-                  <option value="">Vali teenus</option>
-                  <option value="Eraisiku või ettevõtte kolimine">Eraisiku või ettevõtte kolimine</option>
+                  <!-- data-tier also pre-selects the 2-loader package in the main form -->
+                  <option value="Eraisiku või ettevõtte kolimine" data-tier="2 laadijat" selected>Kolimine (2 laadijat + kaubik – 50 €/h + km)</option>
                   <option value="Mööbli vedu, montaaž ja paigaldus">Mööbli ja kodutehnika vedu / montaaž</option>
                   <option value="Vana mööbli ja kodutehnika utiliseerimine">Vana mööbli ja tehnika utiliseerimine</option>
                   <option value="Rasked esemed (klaver, seif, tööstusseadmed)">Rasked esemed (klaver, seif, seadmed)</option>
@@ -186,28 +188,28 @@
                 <input id="hero-route" name="route" type="text" class="field" placeholder="Nt Tartu kesklinn → Annelinn või Tallinn" autocomplete="off">
               </div>
             </div>
-            <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-              <button type="submit" class="btn btn-primary w-full sm:w-auto">Küsi tasuta hinnapakkumist</button>
-              <a href="tel:+3725253875" class="inline-flex min-h-[44px] items-center justify-center gap-2 text-[15px] font-medium text-body hover:text-ink sm:justify-start">
-                <svg class="ic h-[18px] w-[18px] text-ink" aria-hidden="true"><use href="#i-phone"/></svg>
-                <span>Või helista otse: <span class="font-display font-bold tabular-nums text-ink">525 3875</span></span>
-              </a>
+            <div class="mt-5">
+              <button type="submit" class="btn btn-primary w-full sm:w-auto">Saa hinnapakkumine</button>
+              <p class="mt-3 text-[13px] leading-[1.45] text-muted">Vastame 1 päeva jooksul · Kiirel juhul helista <a href="tel:+3725253875" class="whitespace-nowrap font-semibold tabular-nums text-ink underline underline-offset-2">525 3875</a></p>
             </div>
-            <p class="mt-4 text-[13px] leading-[1.45] text-muted">Tunnihinnad avalikud · Arvestus alates 2. tunnist 15 min täpsusega · Kindlustatud veosed</p>
           </form>
 
-          <ul class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6" aria-label="Miks NOBE NAEL">
+          <ul class="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-x-6" aria-label="Miks NOBE NAEL">
             <li class="flex items-center gap-2.5 text-sm font-medium text-ink">
               <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-hairline bg-tint"><svg class="ic h-3.5 w-3.5" style="stroke-width:2.5" aria-hidden="true"><use href="#i-check"/></svg></span>
-              Meie veosed on kindlustatud
+              Kaubik ja pakkimine hinna sees
             </li>
             <li class="flex items-center gap-2.5 text-sm font-medium text-ink">
               <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-hairline bg-tint"><svg class="ic h-3.5 w-3.5" style="stroke-width:2.5" aria-hidden="true"><use href="#i-check"/></svg></span>
-              <span>Tõstukauto kuni <span class="whitespace-nowrap tabular-nums">3200 kg / 1600 kg</span> tõste</span>
+              Arvestus alates 2. tunnist 15 min täpsusega
             </li>
             <li class="flex items-center gap-2.5 text-sm font-medium text-ink">
               <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-hairline bg-tint"><svg class="ic h-3.5 w-3.5" style="stroke-width:2.5" aria-hidden="true"><use href="#i-check"/></svg></span>
-              Nädalavahetused ja õhtud kokkuleppel
+              Kindlustatud veosed
+            </li>
+            <li class="flex items-center gap-2.5 text-sm font-medium text-ink">
+              <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-hairline bg-tint"><svg class="ic h-3.5 w-3.5" style="stroke-width:2.5" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <span>Tõstukauto kuni <span class="whitespace-nowrap tabular-nums">3200 kg</span></span>
             </li>
           </ul>
         </div>
@@ -217,7 +219,7 @@
             <div class="relative flex h-full w-full flex-col overflow-hidden rounded-xl bg-paper">
               <img src="img/hero-kolijad-960.webp" srcset="img/hero-kolijad-640.webp 640w, img/hero-kolijad-960.webp 960w, img/hero-kolijad-1280.webp 1280w" sizes="(min-width: 1280px) 480px, (min-width: 1024px) 38vw, calc(100vw - 2rem)" width="1280" height="1700" alt="NOBE NAEL kolijad laadivad mööblit bränditud kaubiku juures" fetchpriority="high" decoding="async" class="min-h-0 w-full flex-1 object-cover object-[50%_62%]">
               <figcaption class="relative bg-ink px-4 py-3 text-[13px] leading-[1.45] text-zinc-50 sm:px-5">
-                <span class="font-semibold text-lemon">NOBE NAEL kolimisteenus</span> · <span class="whitespace-nowrap tabular-nums">E–R 9.00–19.00</span> <span class="whitespace-nowrap">(L–P kokkuleppel)</span>
+                <span class="font-semibold text-lemon">NOBE NAEL kolimisteenus</span> · <span class="whitespace-nowrap tabular-nums">E–R 9.00–19.00</span>
               </figcaption>
             </div>
           </figure>
@@ -256,7 +258,7 @@
             <span class="block h-[3px] w-6 rounded-full bg-lemon-edge" aria-hidden="true"></span>
             <p class="mt-4 font-display text-[1.625rem] font-extrabold leading-none tracking-[-0.02em] tabular-nums text-ink sm:text-3xl">Al. 30 €/h</p>
             <p class="mt-2 text-sm font-semibold text-ink">Avalik tunnihind (+ km)</p>
-            <p class="mt-1 text-[13px] leading-[1.45] text-muted">Selged tunnihinnad 1–3 laadijale ja tõstukautole</p>
+            <p class="mt-1 text-[13px] leading-[1.45] text-muted">Selged tunnihinnad 1–3 laadijale koos kaubikuga ja tõstukautole</p>
           </li>
           <li>
             <span class="block h-[3px] w-6 rounded-full bg-lemon-edge" aria-hidden="true"></span>
@@ -277,7 +279,7 @@
           <div class="max-w-2xl">
             <p class="eyebrow">TEENUSED</p>
             <h2 id="teenused-title" class="h2 mt-3">Kõik veo-, kolimis- ja utiliseerimistööd ühest kohast</h2>
-            <p class="lead mt-4">Teid teenindavad kogemustega, oskuslikud kolijad, kes lähtuvad kliendi soovidest ja kasutavad professionaalset kolimistehnikat ning kolimistarvikuid.</p>
+            <p class="lead mt-4">Sinu asjade eest hoolitsevad kogemustega kolijad, kes lähtuvad Sinu soovidest ning kasutavad professionaalset kolimistehnikat ja -tarvikuid.</p>
           </div>
           <a href="tel:+3725253875" class="group flex min-h-[44px] shrink-0 items-center gap-3 self-start rounded-xl border border-hairline bg-white px-4 py-3 lg:self-auto">
             <span class="icon-tile h-10 w-10"><svg class="ic h-[18px] w-[18px]" aria-hidden="true"><use href="#i-phone"/></svg></span>
@@ -299,7 +301,7 @@
             <p class="mt-2 max-w-[60ch] text-body">Sujuv ja turvaline kolimine korteritest, eramutest ja büroodest nii Tartu linnas kui üle Eesti.</p>
             <ul class="mt-5 space-y-2.5 text-[15px] text-ink">
               <li class="flex gap-3"><svg class="ic mt-0.5 h-5 w-5 text-ochre" style="stroke-width:2.25" aria-hidden="true"><use href="#i-check"/></svg>Eraisikute ja ettevõtete kolimine</li>
-              <li class="flex gap-3"><svg class="ic mt-0.5 h-5 w-5 text-ochre" style="stroke-width:2.25" aria-hidden="true"><use href="#i-check"/></svg>Kodutehnika transport ja kodutehnika kolimine</li>
+              <li class="flex gap-3"><svg class="ic mt-0.5 h-5 w-5 text-ochre" style="stroke-width:2.25" aria-hidden="true"><use href="#i-check"/></svg>Kodutehnika (pesumasinad, külmikud jm) vedu ja tuppa toomine</li>
               <li class="flex gap-3"><svg class="ic mt-0.5 h-5 w-5 text-ochre" style="stroke-width:2.25" aria-hidden="true"><use href="#i-check"/></svg>Professionaalne kolimistehnika ja kolimistarvikud</li>
             </ul>
             <div class="mt-auto pt-6">
@@ -350,14 +352,14 @@
               <span class="pill">Täielik veosekindlustus</span>
             </div>
             <h3 class="h3 mt-6">Pakkimine, mööbli montaaž ja paigaldus</h3>
-            <p class="mt-2 max-w-[60ch] text-body">Säästa aega ja taga esemetele täielik kindlustuskaitse — võtame mööbli lahti, pakime turvaliselt ja paneme uues kohas kokku.</p>
+            <p class="mt-2 max-w-[60ch] text-body">Pakkimine ja kaitse on kolimise hinnas: võtame mööbli lahti, pakime turvaliselt ja paneme uues kohas kokku — Sinu esemetele kehtib täielik kindlustuskaitse.</p>
             <ul class="mt-5 space-y-2.5 text-[15px] text-ink">
               <li class="flex gap-3"><svg class="ic mt-0.5 h-5 w-5 text-ochre" style="stroke-width:2.25" aria-hidden="true"><use href="#i-check"/></svg>Mööbli vedu, montaaž ja paigaldus</li>
-              <li class="flex gap-3"><svg class="ic mt-0.5 h-5 w-5 text-ochre" style="stroke-width:2.25" aria-hidden="true"><use href="#i-check"/></svg>Professionaalne pakkimine (tagab meie veosekindlustuse täieliku kehtivuse)</li>
+              <li class="flex gap-3"><svg class="ic mt-0.5 h-5 w-5 text-ochre" style="stroke-width:2.25" aria-hidden="true"><use href="#i-check"/></svg>Professionaalne pakkimine kuulub kolimise hinna sisse (meie pakitud esemetele kehtib täielik veosekindlustus)</li>
               <li class="flex gap-3"><svg class="ic mt-0.5 h-5 w-5 text-ochre" style="stroke-width:2.25" aria-hidden="true"><use href="#i-check"/></svg>Kaitsematerjalide ja korrektsete kinnituste kasutamine</li>
             </ul>
             <div class="mt-auto pt-6">
-              <a href="#kontaktid" class="link-action" data-prefill-service="Pakkimisteenus">Lisa pakkimine või montaaž <span aria-hidden="true">→</span></a>
+              <a href="#kontaktid" class="link-action" data-prefill-service="Mööbli vedu, montaaž ja paigaldus">Küsi pakkumist koos montaažiga <span aria-hidden="true">→</span></a>
             </div>
           </article>
         </div>
@@ -378,7 +380,7 @@
         <!-- Block A — 4 pricing tiers -->
         <ul class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
           <li class="flex flex-col rounded-xl border border-line bg-white p-6 shadow-sm transition-all duration-200 hover:border-signal-edge/50 hover:shadow-md">
-            <h3 class="font-display text-lg font-bold text-ink">1 laadija</h3>
+            <h3 class="font-display text-lg font-bold text-ink">1 laadija + kaubik</h3>
             <p class="mt-4 font-display text-[2.5rem] font-extrabold leading-none tracking-[-0.03em] tabular-nums text-ink">30 €/h</p>
             <p class="mt-1.5 text-sm font-medium text-muted">+ käibemaks</p>
             <p class="mt-4 border-t border-line pt-4 text-[15px] leading-[1.55] text-body">Väiksemad veod, üksikute esemete tõstmine ja abikäsi laadimisel.</p>
@@ -388,7 +390,7 @@
           </li>
           <li class="relative flex flex-col rounded-xl border-2 border-ink bg-cream p-6 shadow-md">
             <span class="absolute -top-3 left-6 rounded-full bg-ink px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.1em] text-lemon">Levinuim valik</span>
-            <h3 class="font-display text-lg font-bold text-ink">2 laadijat</h3>
+            <h3 class="font-display text-lg font-bold text-ink">2 laadijat + kaubik</h3>
             <p class="mt-4 font-display text-[2.5rem] font-extrabold leading-none tracking-[-0.03em] tabular-nums text-ink">50 €/h</p>
             <p class="mt-1.5 text-sm font-medium text-muted">+ käibemaks</p>
             <p class="mt-4 border-t border-hairline pt-4 text-[15px] leading-[1.55] text-body">Korterite ja kontorite kolimine, mööbli ja kodutehnika vedu ning montaaž.</p>
@@ -397,7 +399,7 @@
             </div>
           </li>
           <li class="flex flex-col rounded-xl border border-line bg-white p-6 shadow-sm transition-all duration-200 hover:border-signal-edge/50 hover:shadow-md">
-            <h3 class="font-display text-lg font-bold text-ink">3 laadijat</h3>
+            <h3 class="font-display text-lg font-bold text-ink">3 laadijat + kaubik</h3>
             <p class="mt-4 font-display text-[2.5rem] font-extrabold leading-none tracking-[-0.03em] tabular-nums text-ink">75 €/h</p>
             <p class="mt-1.5 text-sm font-medium text-muted">+ käibemaks</p>
             <p class="mt-4 border-t border-line pt-4 text-[15px] leading-[1.55] text-body">Suuremad kolimised, rasked esemed (klaverid, seifid) ja kiire tähtaeg.</p>
@@ -426,15 +428,14 @@
             </div>
             <div class="md:px-6">
               <dt class="flex items-center gap-2 text-sm font-semibold text-ink"><svg class="ic h-[18px] w-[18px] text-ochre" aria-hidden="true"><use href="#i-route"/></svg>Miinimumtasu ja sõit linnast väljas</dt>
-              <!-- [MISSING_ASSET: Confirm whether the moving van is included in the loader hourly rates] -->
               <dd class="mt-2 space-y-1.5 text-[15px] leading-[1.55] text-body">
                 <span class="block">Miinimumtasu: <strong class="font-semibold text-ink">1 tunni hind vastavalt paketile</strong></span>
-                <span class="block">Linnast väljas: <strong class="whitespace-nowrap font-semibold tabular-nums text-ink">1 €/km</strong></span>
+                <span class="block">Linnast väljas: <strong class="whitespace-nowrap font-semibold tabular-nums text-ink">1 €/km</strong> (arvestus kaugusena Tartust, mitte edasi-tagasi)</span>
               </dd>
             </div>
             <div class="md:pl-6">
               <dt class="flex items-center gap-2 text-sm font-semibold text-ink"><svg class="ic h-[18px] w-[18px] text-ochre" aria-hidden="true"><use href="#i-receipt"/></svg>Tööaeg ja käibemaks</dt>
-              <dd class="mt-2 text-[15px] leading-[1.55] text-body">Teenus <span class="whitespace-nowrap tabular-nums">E–R 9.00–19.00</span>. Nädalavahetusel ja hilisemad veod kokkuleppel. Hindadele lisandub käibemaks.</dd>
+              <dd class="mt-2 text-[15px] leading-[1.55] text-body">Teenus <span class="whitespace-nowrap tabular-nums">E–R 9.00–19.00</span>. Nädalavahetused ja õhtused ajad kokkuleppel. Hindadele lisandub käibemaks.</dd>
             </div>
           </dl>
         </div>
@@ -447,18 +448,18 @@
             <p class="mt-2 text-body">Kasutame professionaalset kolimistehnikat ja kolimistarvikuid, et Sinu mööbel, kodutehnika ja seadmed jõuaksid sihtpunkti tervena.</p>
             <ul class="mt-5 space-y-3 text-[15px] text-ink">
               <li class="flex gap-3"><svg class="ic mt-0.5 h-5 w-5 text-ochre" style="stroke-width:2.25" aria-hidden="true"><use href="#i-check"/></svg>Täielik kaitse kehtib esemetele, mille pakkimise ja ettevalmistuse teostab Nobe Nael.</li>
-              <li class="flex gap-3"><svg class="ic mt-0.5 h-5 w-5 text-ochre" style="stroke-width:2.25" aria-hidden="true"><use href="#i-check"/></svg>Hinnalistele ja õrnadele esemetele (klaverid, kodutehnika, klaasmööbel) soovitame lisada meie pakkimisteenuse.</li>
+              <li class="flex gap-3"><svg class="ic mt-0.5 h-5 w-5 text-ochre" style="stroke-width:2.25" aria-hidden="true"><use href="#i-check"/></svg>Pakkimine ja kaitsematerjalid kuuluvad kolimise täisteenuse hinna sisse — ka hinnalistele ja õrnadele esemetele (klaverid, kodutehnika, klaasmööbel).</li>
             </ul>
-            <a href="#kontaktid" class="link-action mt-4" data-prefill-service="Pakkimisteenus">Küsi pakkumist koos pakkimisega <span aria-hidden="true">→</span></a>
+            <a href="#kontaktid" class="link-action mt-4" data-prefill-service="Eraisiku või ettevõtte kolimine" data-prefill-tier="2 laadijat">Küsi kolimise pakkumist <span aria-hidden="true">→</span></a>
           </div>
           <div class="rounded-xl border border-line bg-paper p-6 lg:p-8">
             <span class="icon-tile border-line bg-white"><svg class="ic h-[22px] w-[22px]" aria-hidden="true"><use href="#i-package"/></svg></span>
             <h3 class="h3 mt-5">Aus vastutus- ja pakkimisreegel</h3>
-            <p class="mt-4 rounded-r-lg border-l-4 border-ink bg-white p-4 font-medium text-ink">Me ei vastuta kahjustuste eest esemetele, mis pole meie poolt pakitud.</p>
-            <p class="mt-4 text-body">Kui soovid asjad ise pakkida, veendu tugevas karbistuses ja nurkade kaitses. Soovid 100% meelerahu? Jäta pakkimine meie kolijate hooleks.</p>
+            <p class="mt-4 rounded-r-lg border-l-4 border-ink bg-white p-4 font-medium text-ink">Pakkimine kuulub meie täisteenuse hinna sisse ja meie pakitud esemetele kehtib täielik veosekindlustus. Kui soovid asjad ise ette pakkida, ei vastuta me kliendi pakitud esemete kahjustuste eest.</p>
+            <p class="mt-4 text-body">Kui pakid siiski ise, kasuta tugevaid kaste ja kaitse nurgad. Lihtsaim on jätta pakkimine meie kolijate hooleks — see on niikuinii hinna sees.</p>
             <p class="mt-4 flex gap-2.5 border-t border-line pt-4 text-sm leading-[1.5] text-muted">
               <svg class="ic mt-0.5 h-[18px] w-[18px] text-ink" aria-hidden="true"><use href="#i-info"/></svg>
-              <span>Täpse lõppmaksumuse (sh sõiduki arvestus, korrused, linnast väljas kilomeetrid ja võimalikud jäätmejaama tasud utiliseerimisel) kinnitame alati enne töö algust.</span>
+              <span>Täpse lõppmaksumuse (sh korrused, linnast väljas kilomeetrid ja võimalikud jäätmejaama tasud utiliseerimisel) kinnitame alati enne töö algust.</span>
             </p>
           </div>
         </div>
@@ -484,12 +485,12 @@
           <li class="relative pl-16 before:absolute before:bottom-[-2.5rem] before:left-[21px] before:top-14 before:border-l before:border-dashed before:border-line-dark lg:pl-0 lg:before:hidden lg:after:absolute lg:after:left-[6.25rem] lg:after:right-[-1rem] lg:after:top-8 lg:after:border-t lg:after:border-dashed lg:after:border-line-dark lg:after:content-['']">
             <span class="absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-full border border-line-dark font-display text-base font-extrabold tabular-nums text-lemon lg:static lg:block lg:h-auto lg:w-auto lg:rounded-none lg:border-0 lg:text-6xl lg:leading-none" aria-hidden="true">02</span>
             <h3 class="font-display text-xl font-bold text-white lg:mt-6">Kinnitame koosseisu ja hinna</h3>
-            <p class="mt-2 text-zinc-300">Soovitame sobiva arvu laadijaid või tõstukauto, kinnitame täpsed tingimused (sh linnast väljas sõidu või nädalavahetuse aja) ning lepime kokku stardiaja.</p>
+            <p class="mt-2 text-zinc-300">Soovitame sobiva arvu laadijaid või tõstukauto, kinnitame täpsed tingimused (sh linnast väljas sõidu) ning lepime kokku stardiaja.</p>
           </li>
           <li class="relative pl-16 lg:pl-0">
             <span class="absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-full border border-line-dark font-display text-base font-extrabold tabular-nums text-lemon lg:static lg:block lg:h-auto lg:w-auto lg:rounded-none lg:border-0 lg:text-6xl lg:leading-none" aria-hidden="true">03</span>
             <h3 class="font-display text-xl font-bold text-white lg:mt-6">Kogemustega meeskond teeb töö ära</h3>
-            <p class="mt-2 text-zinc-300">Tuleme kohale professionaalse kolimistehnikaga, kaitseme ja transpordime esemed turvaliselt ning arvestame tööaega alates 2. tunnist 15 minuti täpsusega.</p>
+            <p class="mt-2 text-zinc-300">Tuleme kohale professionaalse kolimistehnikaga, pakime, kaitseme ja transpordime esemed turvaliselt ning arvestame tööaega alates 2. tunnist 15 minuti täpsusega.</p>
           </li>
         </ol>
 
@@ -520,6 +521,7 @@
         </div>
         <p id="gallery-status" class="sr-only" aria-live="polite"></p>
 
+        <!-- [MISSING_ASSET: real scope and duration per job from the client, e.g. "2-toalise korteri kolimine Tartus – 2 laadijat + kaubik, 2,5 h". Captions now describe only what each photo shows.] -->
         <ul class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
           <li data-category="kolimine">
             <figure class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white shadow-sm transition-all duration-200 hover:border-signal-edge/50 hover:shadow-md">
@@ -528,8 +530,8 @@
                 <span class="absolute left-4 top-4 rounded-full border border-hairline bg-tint px-2.5 py-0.5 text-xs font-semibold text-ochre">Kolimine</span>
                 <span class="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-md border border-line bg-white text-ink opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"><svg class="ic h-4 w-4"><use href="#i-expand"/></svg></span>
               </div>
-              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Eraisiku korteri kolimine Tartus</figcaption>
-              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Eraisiku korteri kolimine Tartus" data-category-label="Kolimine" data-src="img/galerii/korteri-kolimine-suur.webp" data-width="601" data-height="800" data-alt="NOBE NAEL kaubik, mille kast on täis kilesse pakitud mööblit ja kodutehnikat"><span class="sr-only">Ava suuremalt: Eraisiku korteri kolimine Tartus</span></button>
+              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Korteri kolimine Tartus – mööbel ja kodutehnika kilesse pakitud</figcaption>
+              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Korteri kolimine Tartus – mööbel ja kodutehnika kilesse pakitud" data-category-label="Kolimine" data-src="img/galerii/korteri-kolimine-suur.webp" data-width="601" data-height="800" data-alt="NOBE NAEL kaubik, mille kast on täis kilesse pakitud mööblit ja kodutehnikat"><span class="sr-only">Ava suuremalt: Korteri kolimine Tartus – mööbel ja kodutehnika kilesse pakitud</span></button>
             </figure>
           </li>
           <li data-category="kolimine">
@@ -539,8 +541,8 @@
                 <span class="absolute left-4 top-4 rounded-full border border-hairline bg-tint px-2.5 py-0.5 text-xs font-semibold text-ochre">Kolimine</span>
                 <span class="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-md border border-line bg-white text-ink opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"><svg class="ic h-4 w-4"><use href="#i-expand"/></svg></span>
               </div>
-              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Ettevõtte büroo ja mööbli kolimine</figcaption>
-              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Ettevõtte büroo ja mööbli kolimine" data-category-label="Kolimine" data-src="img/galerii/buroo-kolimine-suur.webp" data-width="1063" data-height="676" data-alt="NOBE NAEL kaubik koos haagisega ettevõtte hoone ees"><span class="sr-only">Ava suuremalt: Ettevõtte büroo ja mööbli kolimine</span></button>
+              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Büroomööbli kolimine kaubiku ja haagisega</figcaption>
+              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Büroomööbli kolimine kaubiku ja haagisega" data-category-label="Kolimine" data-src="img/galerii/buroo-kolimine-suur.webp" data-width="1063" data-height="676" data-alt="NOBE NAEL kaubik koos haagisega ettevõtte hoone ees"><span class="sr-only">Ava suuremalt: Büroomööbli kolimine kaubiku ja haagisega</span></button>
             </figure>
           </li>
           <li data-category="kolimine">
@@ -550,8 +552,8 @@
                 <span class="absolute left-4 top-4 rounded-full border border-hairline bg-tint px-2.5 py-0.5 text-xs font-semibold text-ochre">Kolimine</span>
                 <span class="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-md border border-line bg-white text-ink opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"><svg class="ic h-4 w-4"><use href="#i-expand"/></svg></span>
               </div>
-              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Seadmete ja kauba vedu ettevõttele</figcaption>
-              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Seadmete ja kauba vedu ettevõttele" data-category-label="Kolimine" data-src="img/galerii/seadmete-vedu-suur.webp" data-width="1060" data-height="790" data-alt="Kaubaalustel pakitud seadmed hoovis enne vedu"><span class="sr-only">Ava suuremalt: Seadmete ja kauba vedu ettevõttele</span></button>
+              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Kaubaalustel seadmete vedu ettevõttele</figcaption>
+              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Kaubaalustel seadmete vedu ettevõttele" data-category-label="Kolimine" data-src="img/galerii/seadmete-vedu-suur.webp" data-width="1060" data-height="790" data-alt="Kaubaalustel pakitud seadmed hoovis enne vedu"><span class="sr-only">Ava suuremalt: Kaubaalustel seadmete vedu ettevõttele</span></button>
             </figure>
           </li>
           <li data-category="utiliseerimine">
@@ -561,8 +563,8 @@
                 <span class="absolute left-4 top-4 rounded-full border border-hairline bg-tint px-2.5 py-0.5 text-xs font-semibold text-ochre">Utiliseerimine</span>
                 <span class="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-md border border-line bg-white text-ink opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"><svg class="ic h-4 w-4"><use href="#i-expand"/></svg></span>
               </div>
-              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Vana mööbli ja kodutehnika äravedu</figcaption>
-              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Vana mööbli ja kodutehnika äravedu" data-category-label="Utiliseerimine" data-src="img/galerii/vana-mobli-aravedu-suur.webp" data-width="1205" data-height="1600" data-alt="Haagis täis vana mööblit äraveoks"><span class="sr-only">Ava suuremalt: Vana mööbli ja kodutehnika äravedu</span></button>
+              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Haagisetäis vana mööblit äraveoks ja utiliseerimiseks</figcaption>
+              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Haagisetäis vana mööblit äraveoks ja utiliseerimiseks" data-category-label="Utiliseerimine" data-src="img/galerii/vana-mobli-aravedu-suur.webp" data-width="1205" data-height="1600" data-alt="Haagis täis vana mööblit äraveoks"><span class="sr-only">Ava suuremalt: Haagisetäis vana mööblit äraveoks ja utiliseerimiseks</span></button>
             </figure>
           </li>
           <li data-category="utiliseerimine">
@@ -572,8 +574,8 @@
                 <span class="absolute left-4 top-4 rounded-full border border-hairline bg-tint px-2.5 py-0.5 text-xs font-semibold text-ochre">Utiliseerimine</span>
                 <span class="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-md border border-line bg-white text-ink opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"><svg class="ic h-4 w-4"><use href="#i-expand"/></svg></span>
               </div>
-              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Keldri ja hoovi koristus</figcaption>
-              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Keldri ja hoovi koristus" data-category-label="Utiliseerimine" data-src="img/galerii/hoovi-koristus-suur.webp" data-width="947" data-height="713" data-alt="Laaditud haagis ja NOBE NAEL kaubik maja hoovis"><span class="sr-only">Ava suuremalt: Keldri ja hoovi koristus</span></button>
+              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Maja hoovi tühjendus – kaubik ja haagis korraga</figcaption>
+              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Maja hoovi tühjendus – kaubik ja haagis korraga" data-category-label="Utiliseerimine" data-src="img/galerii/hoovi-koristus-suur.webp" data-width="947" data-height="713" data-alt="Laaditud haagis ja NOBE NAEL kaubik maja hoovis"><span class="sr-only">Ava suuremalt: Maja hoovi tühjendus – kaubik ja haagis korraga</span></button>
             </figure>
           </li>
           <li data-category="rasked">
@@ -583,8 +585,8 @@
                 <span class="absolute left-4 top-4 rounded-full border border-hairline bg-tint px-2.5 py-0.5 text-xs font-semibold text-ochre">Rasked esemed</span>
                 <span class="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-md border border-line bg-white text-ink opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"><svg class="ic h-4 w-4"><use href="#i-expand"/></svg></span>
               </div>
-              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Tõstukautoga materjali tõstmine (kuni <span class="whitespace-nowrap tabular-nums">1600 kg</span>)</figcaption>
-              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Tõstukautoga materjali tõstmine (kuni 1600 kg)" data-category-label="Rasked esemed" data-src="img/galerii/tostuk-aiamaja-suur.webp" data-width="1080" data-height="1434" data-alt="NOBE NAEL tõstukauto tõstab aiamaja"><span class="sr-only">Ava suuremalt: Tõstukautoga materjali tõstmine (kuni 1600 kg)</span></button>
+              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Aiamaja tõstmine tõstukautoga (tõste kuni <span class="whitespace-nowrap tabular-nums">1600 kg</span>)</figcaption>
+              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Aiamaja tõstmine tõstukautoga (tõste kuni 1600 kg)" data-category-label="Rasked esemed" data-src="img/galerii/tostuk-aiamaja-suur.webp" data-width="1080" data-height="1434" data-alt="NOBE NAEL tõstukauto tõstab aiamaja"><span class="sr-only">Ava suuremalt: Aiamaja tõstmine tõstukautoga (tõste kuni 1600 kg)</span></button>
             </figure>
           </li>
           <li data-category="rasked">
@@ -594,8 +596,8 @@
                 <span class="absolute left-4 top-4 rounded-full border border-hairline bg-tint px-2.5 py-0.5 text-xs font-semibold text-ochre">Rasked esemed</span>
                 <span class="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-md border border-line bg-white text-ink opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"><svg class="ic h-4 w-4"><use href="#i-expand"/></svg></span>
               </div>
-              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Klaveri, seifi või tööstusseadme transport</figcaption>
-              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Klaveri, seifi või tööstusseadme transport" data-category-label="Rasked esemed" data-src="img/galerii/klaveri-vedu-suur.webp" data-width="955" data-height="701" data-alt="Kaks kolijat laadivad klaverit NOBE NAEL kaubikusse"><span class="sr-only">Ava suuremalt: Klaveri, seifi või tööstusseadme transport</span></button>
+              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Klaveri laadimine kaubikusse – 2 laadijat</figcaption>
+              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Klaveri laadimine kaubikusse – 2 laadijat" data-category-label="Rasked esemed" data-src="img/galerii/klaveri-vedu-suur.webp" data-width="955" data-height="701" data-alt="Kaks kolijat laadivad klaverit NOBE NAEL kaubikusse"><span class="sr-only">Ava suuremalt: Klaveri laadimine kaubikusse – 2 laadijat</span></button>
             </figure>
           </li>
           <li data-category="rasked">
@@ -605,8 +607,8 @@
                 <span class="absolute left-4 top-4 rounded-full border border-hairline bg-tint px-2.5 py-0.5 text-xs font-semibold text-ochre">Rasked esemed</span>
                 <span class="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-md border border-line bg-white text-ink opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"><svg class="ic h-4 w-4"><use href="#i-expand"/></svg></span>
               </div>
-              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Ehitusmaterjali vedu tõstukautoga</figcaption>
-              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Ehitusmaterjali vedu tõstukautoga" data-category-label="Rasked esemed" data-src="img/galerii/tostuk-ehitusmaterjal-suur.webp" data-width="1600" data-height="1205" data-alt="Tõstukauto, mille kastile on kinnitatud pakitud ehitusmaterjal"><span class="sr-only">Ava suuremalt: Ehitusmaterjali vedu tõstukautoga</span></button>
+              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Pakitud ehitusmaterjali vedu tõstukauto kastil</figcaption>
+              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Pakitud ehitusmaterjali vedu tõstukauto kastil" data-category-label="Rasked esemed" data-src="img/galerii/tostuk-ehitusmaterjal-suur.webp" data-width="1600" data-height="1205" data-alt="Tõstukauto, mille kastile on kinnitatud pakitud ehitusmaterjal"><span class="sr-only">Ava suuremalt: Pakitud ehitusmaterjali vedu tõstukauto kastil</span></button>
             </figure>
           </li>
           <li data-category="rasked">
@@ -616,8 +618,8 @@
                 <span class="absolute left-4 top-4 rounded-full border border-hairline bg-tint px-2.5 py-0.5 text-xs font-semibold text-ochre">Rasked esemed</span>
                 <span class="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-md border border-line bg-white text-ink opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true"><svg class="ic h-4 w-4"><use href="#i-expand"/></svg></span>
               </div>
-              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Tõstukauto ehitusobjektil</figcaption>
-              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Tõstukauto ehitusobjektil" data-category-label="Rasked esemed" data-src="img/galerii/tostuk-ehitusobjekt-suur.webp" data-width="1600" data-height="720" data-alt="NOBE NAEL tõstukauto ehitusobjektil"><span class="sr-only">Ava suuremalt: Tõstukauto ehitusobjektil</span></button>
+              <figcaption class="flex-1 border-t border-line px-5 py-4 font-display text-[17px] font-bold leading-snug text-ink">Tõstetööd ehitusobjektil tõstukautoga</figcaption>
+              <button type="button" class="absolute inset-0 rounded-xl" data-lightbox data-title="Tõstetööd ehitusobjektil tõstukautoga" data-category-label="Rasked esemed" data-src="img/galerii/tostuk-ehitusobjekt-suur.webp" data-width="1600" data-height="720" data-alt="NOBE NAEL tõstukauto ehitusobjektil"><span class="sr-only">Ava suuremalt: Tõstetööd ehitusobjektil tõstukautoga</span></button>
             </figure>
           </li>
         </ul>
@@ -639,20 +641,14 @@
           <p class="lead mt-4">Teenindame igapäevaselt nii Tartu eraisikuid kui tuntud Eesti ettevõtteid — alates ühe kodumasina transpordist kuni suurte ärikolimiste ja tõstukauto töödeni.</p>
         </div>
 
-        <!-- [INTEGRATION_SLOT: Facebook reviews] Click-to-load: nothing is requested from Facebook until the visitor presses the button.
-             The post list lives in FB_REVIEWS in the script below. -->
+        <!-- [INTEGRATION_SLOT: Facebook reviews] Load on scroll (user decision 2026-12-06): the posts load from Facebook when the
+             visitor comes within 400 px of this block; privacy policy section 4 describes this. The post list lives in FB_REVIEWS below. -->
         <div id="integration-reviews-feed" class="mt-10" data-reveal>
-          <div id="fb-reviews-consent" class="flex flex-col items-start gap-5 rounded-xl border border-line bg-cream p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div class="flex items-start gap-4">
-              <span class="icon-tile"><svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-message"/></svg></span>
-              <div>
-                <h3 class="font-display text-[17px] font-bold text-ink">Klientide arvustused Facebookis</h3>
-                <p class="mt-1.5 max-w-[62ch] text-sm leading-[1.55] text-body">Arvustused kuvatakse otse Facebookist. Kui need avad, laadib leht sisu Facebooki serverist ja Facebook võib Sinu brauserisse küpsiseid salvestada.</p>
-              </div>
-            </div>
-            <button type="button" id="fb-reviews-load" class="btn btn-outline shrink-0">Näita arvustusi</button>
-          </div>
-          <ul id="fb-reviews-list" class="-mx-2 columns-1 outline-none gap-6 sm:mx-0 lg:columns-2 xl:columns-3" aria-label="Facebooki arvustused" hidden></ul>
+          <p class="mb-6 flex max-w-[70ch] gap-2.5 text-sm leading-[1.55] text-muted">
+            <svg class="ic mt-0.5 h-[18px] w-[18px] shrink-0 text-ink" aria-hidden="true"><use href="#i-info"/></svg>
+            <span>Arvustused kuvatakse otse Facebookist: nende laadimisel võib Facebook Sinu brauserisse küpsiseid salvestada. Loe lähemalt <button type="button" class="font-semibold text-ink underline underline-offset-2" data-open-privacy>privaatsuspoliitikast</button>.</span>
+          </p>
+          <ul id="fb-reviews-list" class="-mx-2 columns-1 gap-6 sm:mx-0 lg:columns-2 xl:columns-3" aria-label="Facebooki arvustused"></ul>
         </div>
       </div>
     </section>
@@ -684,7 +680,7 @@
                 </button>
               </h3>
               <div id="faq-a1" role="region" aria-labelledby="faq-q1" class="acc-panel" data-open="true">
-                <div><p class="px-6 pb-6 text-body">Hinnakirjas toodud tunnihinnad (1 laadija <span class="whitespace-nowrap tabular-nums">30 €/h</span>, 2 laadijat <span class="whitespace-nowrap tabular-nums">50 €/h</span>, 3 laadijat <span class="whitespace-nowrap tabular-nums">75 €/h</span>, tõstukiga veoauto <span class="whitespace-nowrap tabular-nums">50 €/h</span>) on ilma käibemaksuta — hindadele lisandub käibemaks. Alates teisest tunnist arvestatakse tööaega täpselt 15 minuti sammuga. Miinimumtasu on ühe tunni hind vastavalt valitud paketile ja sõit linnast väljas maksab 1 €/km. Sõiduki arvestuse kinnitame alati päringule vastates.</p></div>
+                <div><p class="px-6 pb-6 text-body">Hinnakirjas toodud tunnihinnad (1 laadija + kaubik <span class="whitespace-nowrap tabular-nums">30 €/h</span>, 2 laadijat + kaubik <span class="whitespace-nowrap tabular-nums">50 €/h</span>, 3 laadijat + kaubik <span class="whitespace-nowrap tabular-nums">75 €/h</span>, tõstukiga veoauto <span class="whitespace-nowrap tabular-nums">50 €/h</span>) on ilma käibemaksuta — hindadele lisandub käibemaks. Alates teisest tunnist arvestatakse tööaega täpselt 15 minuti sammuga. Miinimumtasu on ühe tunni hind vastavalt valitud paketile ja sõit linnast väljas maksab 1 €/km (arvestus kaugusena Tartust, mitte edasi-tagasi). Kaubik on tunnihinna sees.</p></div>
               </div>
             </li>
             <li class="rounded-xl border border-line bg-white shadow-sm">
@@ -695,7 +691,7 @@
                 </button>
               </h3>
               <div id="faq-a2" role="region" aria-labelledby="faq-q2" class="acc-panel" data-open="false">
-                <div><p class="px-6 pb-6 text-body">Jah — meie veosed on kindlustatud. Pane tähele, et me ei vastuta kahjustuste eest esemetele, mis pole meie poolt pakitud. Kui soovid täielikku kindlustuskaitset õrnale mööblile, tehnikale või väärtesemetele, telli juurde meie professionaalne pakkimisteenus.</p></div>
+                <div><p class="px-6 pb-6 text-body">Jah — meie veosed on kindlustatud. Pakkimine kuulub täisteenuse hinna sisse ja meie pakitud esemetele kehtib täielik veosekindlustus. Kui soovid asjad ise ette pakkida, ei vastuta me kliendi pakitud esemete kahjustuste eest.</p></div>
               </div>
             </li>
             <li class="rounded-xl border border-line bg-white shadow-sm">
@@ -809,9 +805,9 @@
                         <label for="quote-tier" class="field-label">Soovitud pakett / koosseis <span class="font-normal text-muted">(valikuline)</span></label>
                         <select id="quote-tier" name="tier" class="field">
                           <option value="Ei tea veel">Ei tea veel — soovitage sobivaimat</option>
-                          <option value="1 laadija">1 laadija (30 €/h + km)</option>
-                          <option value="2 laadijat">2 laadijat (50 €/h + km)</option>
-                          <option value="3 laadijat">3 laadijat (75 €/h + km)</option>
+                          <option value="1 laadija">1 laadija + kaubik (30 €/h + km)</option>
+                          <option value="2 laadijat">2 laadijat + kaubik (50 €/h + km)</option>
+                          <option value="3 laadijat">3 laadijat + kaubik (75 €/h + km)</option>
                           <option value="Tõstukiga veoauto">Tõstukiga veoauto (50 €/h + km)</option>
                         </select>
                       </div>
@@ -827,8 +823,10 @@
                         </div>
                         <div>
                           <label for="quote-date" class="field-label">Soovitud kuupäev <span class="font-normal text-muted">(valikuline)</span></label>
-                          <input type="date" id="quote-date" name="preferred_date" class="field" aria-describedby="hint-date">
+                          <!-- Text input, not type="date": the native picker shows the OS locale (often mm/dd/yyyy) -->
+                          <input type="text" id="quote-date" name="preferred_date" class="field tabular-nums" inputmode="numeric" maxlength="10" placeholder="pp.kk.aaaa" autocomplete="off" aria-describedby="hint-date err-date">
                           <p id="hint-date" class="field-hint">Nädalavahetused ja õhtused ajad kokkuleppel</p>
+                          <p id="err-date" class="field-error" hidden></p>
                         </div>
                       </div>
                     </div>
@@ -855,7 +853,7 @@
                         </div>
                       </div>
                       <div>
-                        <label for="quote-message" class="field-label">Lisainfo töö kohta (suuremad esemed, pakkimise soov jm)</label>
+                        <label for="quote-message" class="field-label">Lisainfo töö kohta (suuremad esemed, montaaž, erisoovid jm)</label>
                         <textarea id="quote-message" name="message" rows="3" class="field min-h-[104px] resize-y" placeholder="Kirjelda lühidalt esemete hulka või erisoove..."></textarea>
                       </div>
                       <div>
@@ -880,7 +878,8 @@
                         </span>
                       </button>
                     </div>
-                    <p class="mt-4 text-[13px] leading-[1.45] text-muted">Päring on täiesti kohustusevaba · NOBE NAEL OÜ (Reg. 14071179 | KMKR EE102001460)</p>
+                    <p class="mt-4 text-sm font-medium leading-[1.5] text-ink">Vastame päringule 1 päeva jooksul (kiirel juhul helista <a href="tel:+3725253875" class="whitespace-nowrap font-semibold tabular-nums underline underline-offset-2">525 3875</a>)</p>
+                    <p class="mt-2 text-[13px] leading-[1.45] text-muted">Päring on täiesti kohustusevaba · NOBE NAEL OÜ (Reg. 14071179 | KMKR EE102001460)</p>
                   </fieldset>
                 </form>
 
@@ -894,7 +893,7 @@
                       <div class="flex flex-col gap-0.5 sm:flex-row sm:gap-3"><dt class="shrink-0 font-semibold text-ink sm:w-40">Marsruut / asukoht</dt><dd class="text-body" id="conf-route"></dd></div>
                       <div class="flex flex-col gap-0.5 sm:flex-row sm:gap-3"><dt class="shrink-0 font-semibold text-ink sm:w-40">Kontakt</dt><dd class="break-all text-body" id="conf-contact"></dd></div>
                     </dl>
-                    <p class="mt-5 text-body">Vaatame töö detailid üle ja võtame Sinuga peatselt ühendust. Kiireloomulise veo korral helista otse: <a href="tel:+3725253875" class="font-semibold tabular-nums text-ink underline underline-offset-4">525 3875</a> (<span class="whitespace-nowrap tabular-nums">E–R 9.00–19.00</span>).</p>
+                    <p class="mt-5 text-body">Vaatame töö detailid üle ja võtame Sinuga ühendust 1 päeva jooksul. Kiireloomulise veo korral helista otse: <a href="tel:+3725253875" class="font-semibold tabular-nums text-ink underline underline-offset-4">525 3875</a> (<span class="whitespace-nowrap tabular-nums">E–R 9.00–19.00</span>).</p>
                     <button type="button" id="quote-reset" class="btn btn-outline mt-6">Saada uus päring</button>
                   </div>
                 </div>
@@ -905,7 +904,7 @@
           <!-- Right — direct contact & credentials -->
           <aside class="rounded-2xl bg-ink p-6 text-white sm:p-8 lg:col-span-5" aria-labelledby="direct-title">
             <h3 id="direct-title" class="font-display text-2xl font-bold leading-tight text-white">Kiire küsimus? Helista otse</h3>
-            <p class="mt-3 text-zinc-300">Kui vajad kiiret vedu, nädalavahetuse aega või soovid täpsustada tõstukauto võimalusi, võta ühendust otse telefoni või e-posti teel.</p>
+            <p class="mt-3 text-zinc-300">Kui vajad kiiret vedu või soovid täpsustada tõstukauto võimalusi, võta ühendust otse telefoni või e-posti teel.</p>
             <ul class="mt-8 space-y-6">
               <li class="flex gap-4">
                 <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line-dark bg-ink-2 text-lemon"><svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-phone"/></svg></span>
@@ -926,7 +925,7 @@
                 <div>
                   <p class="text-sm text-zinc-300">Tööaeg</p>
                   <p class="font-display text-lg font-bold tabular-nums text-white">E–R 9.00–19.00</p>
-                  <p class="text-sm text-zinc-300">Nädalavahetusel ja hilisemad veod kokkuleppel.</p>
+                  <p class="text-sm text-zinc-300">Nädalavahetused ja õhtused ajad kokkuleppel.</p>
                 </div>
               </li>
               <li class="flex gap-4">
@@ -1088,12 +1087,14 @@
 
         <h3 class="pt-3 font-display text-base font-bold text-ink">4. Küpsised ja Facebook</h3>
         <p>Veebileht ise küpsiseid ei kasuta ning analüütika- ja reklaamikoode lehel ei ole. Kirjastiilid ja pildid laaditakse meie enda serverist.</p>
-        <p>Lehel on kaks Facebooki elementi, mille sisu laaditakse Meta Platforms Ireland Ltd serverist alles siis, kui vajutad vastavat nuppu:</p>
+        <!-- [MISSING_ASSET: Have the client (ideally a lawyer) confirm the legal basis for loading the reviews on scroll.
+             Facebook cookies usually need consent; the click-to-load version relied on the click as consent.] -->
+        <p>Lehel on kaks Facebooki elementi, mille sisu laaditakse Meta Platforms Ireland Ltd serverist:</p>
         <ul class="list-disc space-y-1.5 pl-5">
-          <li><strong class="font-semibold text-ink">Klientide arvustused</strong> — nupp „Näita arvustusi“;</li>
-          <li><strong class="font-semibold text-ink">Facebooki postitused</strong> lehe lõpus — nupp „Näita postitusi“.</li>
+          <li><strong class="font-semibold text-ink">Klientide arvustused</strong> — laaditakse automaatselt, kui kerid lehel arvustuste jaotiseni. Alus: meie õigustatud huvi näidata klientide tagasisidet (IKÜM art 6 lg 1 p f);</li>
+          <li><strong class="font-semibold text-ink">Facebooki postitused</strong> lehe lõpus — laaditakse alles siis, kui vajutad nuppu „Näita postitusi“. Nupu vajutamisega annad nõusoleku (art 6 lg 1 p a), mis kehtib selle lehe avamise ajaks.</li>
         </ul>
-        <p>Enne nupu vajutamist Facebookist midagi ei laadita. Nupu vajutamisega annad nõusoleku (IKÜM art 6 lg 1 p a), et leht laadib sisu Facebookist. Nõusolek kehtib selle lehe avamise ajaks: lehe uuesti avamisel Facebooki sisu ei kuvata, kuni vajutad nuppu uuesti.</p>
+        <p>Kui Sa arvustuste jaotiseni ei keri ega vajuta nuppu „Näita postitusi“, ei laadita Facebookist midagi.</p>
         <p>Laadimisel saab Meta Sinu IP-aadressi, brauseri andmed ja selle lehe aadressi ning võib salvestada Sinu brauserisse küpsiseid, eriti kui oled Facebooki sisse logitud. Andmete kogumise ja Metale edastamise eest vastutame koos Metaga; edasist töötlemist teeb Meta oma <a href="https://www.facebook.com/privacy/policy/" class="font-semibold text-ink underline underline-offset-2" target="_blank" rel="noopener">privaatsuspoliitika</a> alusel.</p>
 
         <h3 class="pt-3 font-display text-base font-bold text-ink">5. Kellele andmeid edastame</h3>
@@ -1259,13 +1260,26 @@
     const STEP_NAMES = { 1: 'Samm 1/2: Töö andmed', 2: 'Samm 2/2: Kontaktandmed' };
     let currentStep = 1;
 
-    // Earliest selectable date = today (local time)
-    const now = new Date();
-    f.date.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    // Preferred date is typed as pp.kk.aaaa (Estonian format). Dots are added while typing digits.
+    f.date.addEventListener('input', (e) => {
+      if (e.inputType && e.inputType.startsWith('delete')) return;
+      const d = f.date.value.replace(/\D/g, '').slice(0, 8);
+      f.date.value = [d.slice(0, 2), d.slice(2, 4), d.slice(4)].filter(Boolean).join('.');
+    });
+    function dateError() {
+      const v = f.date.value.trim();
+      if (!v) return '';
+      const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(v);
+      const day = m && new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+      if (!day || day.getDate() !== Number(m[1]) || day.getMonth() !== Number(m[2]) - 1) return 'Palun sisesta kuupäev kujul pp.kk.aaaa';
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      return day < today ? 'Palun vali tänane või hilisem kuupäev' : '';
+    }
 
     const validators = {
       service: () => (f.service.value ? '' : 'Palun vali teenus'),
       route: () => (f.route.value.trim().length >= 2 ? '' : 'Palun sisesta töö asukoht või marsruut'),
+      date: dateError,
       phone: () => {
         const v = f.phone.value.trim();
         const digits = v.replace(/\D/g, '');
@@ -1415,7 +1429,7 @@
     quoteForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (currentStep === 1) {
-        if (validate(['service', 'route'])) { goToStep(2, { focus: false }); keepCardInView(); f.phone.focus({ preventScroll: true }); }
+        if (validate(['service', 'route', 'date'])) { goToStep(2, { focus: false }); keepCardInView(); f.phone.focus({ preventScroll: true }); }
         return;
       }
       submitError.hidden = true;
@@ -1462,9 +1476,11 @@
 
     $('#hero-quote').addEventListener('submit', (e) => {
       e.preventDefault();
-      const service = $('#hero-service').value;
+      const heroService = $('#hero-service');
+      const service = heroService.value;
+      const tier = heroService.selectedOptions[0]?.dataset.tier || '';
       const route = $('#hero-route').value.trim();
-      prefill({ service, route }, { showBanner: Boolean(service && route) });
+      prefill({ service, tier, route }, { showBanner: Boolean(service && route) });
     });
 
     document.addEventListener('click', (e) => {
@@ -1522,8 +1538,9 @@
       });
     });
 
-    /* ---------- Facebook reviews (click-to-load) ----------
-       [INTEGRATION_SLOT: Facebook reviews] Public posts supplied by the client. Nothing loads from Facebook before the click.
+    /* ---------- Facebook reviews (load on scroll) ----------
+       [INTEGRATION_SLOT: Facebook reviews] Public posts supplied by the client. They load when the visitor comes within
+       400 px of the reviews block (privacy policy section 4 says so; update it if this changes).
        Facebook's iframe cannot resize itself, so hs = measured card heights at FB_WIDTHS (Dec 2026).
        When adding a post: embed it at those widths and note where the card ends. */
     const FB_WIDTHS = [350, 389, 468, 500];
@@ -1548,9 +1565,9 @@
       return hs[hs.length - 1];
     }
     const fbList = $('#fb-reviews-list');
-    $('#fb-reviews-load')?.addEventListener('click', () => {
-      $('#fb-reviews-consent').hidden = true;
-      fbList.hidden = false;
+    function loadFbReviews() {
+      if (!fbList || fbList.dataset.loaded) return;
+      fbList.dataset.loaded = '1';
       FB_REVIEWS.forEach((review, i) => {
         const li = document.createElement('li');
         li.className = 'mb-6 break-inside-avoid';
@@ -1568,9 +1585,15 @@
         iframe.className = 'mx-auto block max-w-full rounded-lg border-0 bg-white';
         li.append(iframe);
       });
-      fbList.tabIndex = -1;
-      fbList.focus({ preventScroll: true });
-    });
+    }
+    if (fbList && 'IntersectionObserver' in window) {
+      const fbIO = new IntersectionObserver((entries) => {
+        if (entries.some((en) => en.isIntersecting)) { fbIO.disconnect(); loadFbReviews(); }
+      }, { rootMargin: '400px 0px' });
+      fbIO.observe(fbList);
+    } else {
+      loadFbReviews();
+    }
 
     /* ---------- Facebook page feed (click-to-load) ----------
        Page address from the client's own site (nobenael.ee). Nothing loads from Facebook until the visitor presses
