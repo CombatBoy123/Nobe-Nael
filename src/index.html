@@ -946,9 +946,9 @@
     </section>
 
     <!-- ============================================================
-         SECTION 9B — FACEBOOK PAGE FEED (click-to-load)
+         SECTION 9B — FACEBOOK PAGE FEED (loads when scrolled near)
          Page address from the client's own site (nobenael.ee). Nothing is requested from Facebook
-         until the visitor presses the button; the loader is FB_PAGE_URL in the script below.
+         until the visitor scrolls close to this section; the loader is FB_PAGE_URL in the script below.
          ============================================================ -->
     <section id="facebook" class="section-y border-t border-hairline bg-cream" aria-labelledby="facebook-title">
       <div class="container-x">
@@ -961,17 +961,13 @@
           </div>
 
           <div id="fb-page-feed" class="lg:col-span-7" data-reveal>
-            <div id="fb-page-consent" class="flex flex-col items-start gap-5 rounded-xl border border-line bg-white p-6 sm:p-8">
-              <div class="flex items-start gap-4">
+            <div id="fb-page-frame" class="relative mx-auto min-h-[640px] max-w-[500px]" aria-busy="true">
+              <div id="fb-page-placeholder" class="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-lg border border-line bg-white p-6 text-center">
                 <span class="icon-tile"><svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-message"/></svg></span>
-                <div>
-                  <h3 class="font-display text-[17px] font-bold text-ink">Postitused Facebookist</h3>
-                  <p class="mt-1.5 max-w-[62ch] text-sm leading-[1.55] text-body">Postitused kuvatakse otse Facebookist. Kui need avad, laadib leht sisu Facebooki serverist ja Facebook võib Sinu brauserisse küpsiseid salvestada.</p>
-                </div>
+                <p class="text-sm text-body">Laadin Facebooki postitusi…</p>
               </div>
-              <button type="button" id="fb-page-load" class="btn btn-outline">Näita postitusi</button>
             </div>
-            <div id="fb-page-frame" class="outline-none" aria-label="Nobe Naeli Facebooki postitused" hidden></div>
+            <p class="mx-auto mt-3 max-w-[500px] text-xs leading-[1.5] text-muted">Postitused kuvatakse otse Facebookist. Facebook võib Sinu brauserisse küpsiseid salvestada.</p>
           </div>
         </div>
       </div>
@@ -1494,15 +1490,15 @@
       fbList.focus({ preventScroll: true });
     });
 
-    /* ---------- Facebook page feed (click-to-load) ----------
-       Page address from the client's own site (nobenael.ee). Nothing loads from Facebook before the click.
-       Facebook's page plugin renders 180–500 px wide. */
+    /* ---------- Facebook page feed (loads when scrolled near) ----------
+       Page address from the client's own site (nobenael.ee). Nothing loads from Facebook until the feed is within
+       FB_PAGE_PRELOAD of the viewport, so it is ready by the time the visitor reaches it.
+       Facebook's page plugin renders 180–500 px wide; #fb-page-frame reserves the height so nothing jumps. */
     const FB_PAGE_URL = 'https://www.facebook.com/nobenael';
     const FB_PAGE_HEIGHT = 640;
+    const FB_PAGE_PRELOAD = '300px';
     const fbPageFrame = $('#fb-page-frame');
-    $('#fb-page-load')?.addEventListener('click', () => {
-      $('#fb-page-consent').hidden = true;
-      fbPageFrame.hidden = false;
+    function loadFbPage() {
       const width = Math.max(180, Math.min(500, Math.floor(fbPageFrame.clientWidth)));
       const iframe = document.createElement('iframe');
       iframe.src = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(FB_PAGE_URL)
@@ -1513,11 +1509,32 @@
       iframe.title = 'Nobe Nael Facebookis';
       iframe.setAttribute('scrolling', 'no');
       iframe.setAttribute('allow', 'encrypted-media; picture-in-picture; web-share');
-      iframe.className = 'mx-auto block max-w-full rounded-lg border-0 bg-white';
+      // Stays transparent over the "Laadin…" placeholder until Facebook has drawn it.
+      iframe.className = 'relative mx-auto block max-w-full rounded-lg border-0 bg-white opacity-0 transition-opacity duration-300';
+      let shown = false;
+      const show = () => {
+        if (shown) return;
+        shown = true;
+        iframe.classList.remove('opacity-0');
+        fbPageFrame.removeAttribute('aria-busy');
+        setTimeout(() => $('#fb-page-placeholder')?.remove(), 400);
+      };
+      iframe.addEventListener('load', show, { once: true });
+      setTimeout(show, 8000); // a blocker may swallow the load event: never leave the frame invisible
       fbPageFrame.append(iframe);
-      fbPageFrame.tabIndex = -1;
-      fbPageFrame.focus({ preventScroll: true });
-    });
+    }
+    if (fbPageFrame) {
+      if ('IntersectionObserver' in window) {
+        const fbPageIO = new IntersectionObserver((entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          fbPageIO.disconnect();
+          loadFbPage();
+        }, { rootMargin: '0px 0px ' + FB_PAGE_PRELOAD + ' 0px' });
+        fbPageIO.observe(fbPageFrame);
+      } else {
+        loadFbPage();
+      }
+    }
 
     const privacyDialog = $('#privacy-dialog');
     document.addEventListener('click', (e) => {

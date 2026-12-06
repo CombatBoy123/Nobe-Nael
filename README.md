@@ -43,4 +43,5 @@ skip it. The quote form there is still the mock: it shows the confirmation but s
 backgrounds, the five partner logos cut from one screenshot, and WebP photos (4:3 gallery crops, full-size lightbox
 versions, hero in three widths). To swap a photo, keep the file names and sizes or update the `srcset`/`width`/`height`
 attributes. The Facebook reviews load only after the visitor clicks "Näita arvustusi"; their list and measured card
-heights are in `FB_REVIEWS` in the page script.
+heights are in `FB_REVIEWS` in the page script. The Facebook page feed near the footer (`FB_PAGE_URL`) loads by
+itself once the visitor scrolls within 300 px of it (`FB_PAGE_PRELOAD`); until then nothing is requested from Facebook.
