@@ -23,10 +23,13 @@ const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
 rmSync(distDir, { recursive: true, force: true });
 mkdirSync(distDir, { recursive: true });
 
-// 2. Fonts, images and the Apache cache/compression rules
+// 2. Fonts, images, tab/home-screen icons and the Apache cache/compression rules
 const fonts = copyFonts(join(distDir, 'fonts'));
 cpSync(join(srcDir, 'img'), join(distDir, 'img'), { recursive: true });
 cpSync(join(srcDir, '.htaccess'), join(distDir, '.htaccess'));
+// The icons sit at the site root: browsers and iOS also request /favicon.ico and /apple-touch-icon.png unasked.
+const ICONS = ['favicon.ico', 'apple-touch-icon.png'];
+for (const name of ICONS) cpSync(join(srcDir, name), join(distDir, name));
 
 // 3. Tailwind (content globs resolve from the project root)
 const tw = spawnSync(
@@ -88,6 +91,7 @@ for (const name of fonts) {
   console.log(`  fonts/${name}  ${kb(statSync(join(distDir, 'fonts', name)).size)}`);
 }
 console.log(`  img/  ${imgFiles.length} files, ${kb(imgBytes)} (browsers load only the sizes they need)`);
+console.log(`  ${ICONS.map((name) => `${name} ${kb(statSync(join(distDir, name)).size)}`).join(', ')}`);
 const missing = (source.match(/\[MISSING_ASSET/g) ?? []).length;
 const slots = (source.match(/\[INTEGRATION_SLOT/g) ?? []).length;
 console.log(`\n  Before go-live (see src/index.html): ${missing} [MISSING_ASSET] markers, ${slots} [INTEGRATION_SLOT] markers.`);

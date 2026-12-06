@@ -1,6 +1,6 @@
 # Cache and compression rules for Apache hosts (nobenael.ee runs on Apache). Other hosts ignore this file.
 # Every block sits inside <IfModule>, so a host without that module skips the block instead of answering 500.
-# build.mjs copies this file to dist/.htaccess: upload it with index.html, fonts/ and img/.
+# build.mjs copies this file to dist/.htaccess: upload it with index.html, the two icons, fonts/ and img/.
 
 # MIME types that older Apache versions do not know yet
 <IfModule mod_mime.c>

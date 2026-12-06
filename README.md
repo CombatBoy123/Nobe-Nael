@@ -11,7 +11,8 @@ npm run build      # writes dist/: compiled CSS inlined into index.html, fonts i
 npm run preview    # http://127.0.0.1:4420: serves dist/
 ```
 
-Deploy by uploading the contents of `dist/` (`index.html`, `.htaccess`, `fonts/`, `img/`) to any static host.
+Deploy by uploading the contents of `dist/` (`index.html`, `.htaccess`, `favicon.ico`, `apple-touch-icon.png`,
+`fonts/`, `img/`) to any static host.
 `.htaccess` is a hidden file: turn on "show hidden files" in the FTP client or file manager, or it gets left behind.
 On Apache (nobenael.ee) it sets the cache lifetimes (Expires / Cache-Control: fonts 1 year, images 30 days, the page
 itself always revalidated) and gzip; other hosts ignore it. Because images are cached for 30 days, a swapped photo
@@ -32,7 +33,7 @@ skip it. The quote form there is still the mock: it shows the confirmation but s
 
 1. Replace the mock `submitQuote()` in `src/index.html` (search `INTEGRATION_SLOT: Form Backend`) with a real
    endpoint, and delete its `console.info` line: it prints the visitor's contact details.
-2. Resolve the remaining `[MISSING_ASSET: …]` in `src/index.html`: favicon, privacy policy text, whether the
+2. Resolve the remaining `[MISSING_ASSET: …]` in `src/index.html`: privacy policy text, whether the
    van is included in the loader hourly rates, social links, and ideally vector (SVG) versions of the logo and mascot.
 3. Have the client confirm the copy flagged during the build (insurance wording, "Levinuim valik", "+ km").
 4. The site is assumed to live at `https://www.nobenael.ee/` (og:image and JSON-LD use absolute URLs). Change them if not.
@@ -41,7 +42,9 @@ skip it. The quote form there is still the mock: it shows the confirmation but s
 
 `src/img/` was generated from the client's asset pack (`Partnerid.pdf`): logo, mascot and slogan with transparent
 backgrounds, the five partner logos cut from one screenshot, and WebP photos (4:3 gallery crops, full-size lightbox
-versions, hero in three widths). To swap a photo, keep the file names and sizes or update the `srcset`/`width`/`height`
+versions, hero in three widths). The tab icon `src/favicon.ico` (16/32/48 px, rounded) and `src/apple-touch-icon.png`
+(180 px, square: iOS rounds it) are the mascot from the same PDF on brand yellow `#FACC15`, with the figure filled
+white; the 16 px size shows only his head and parcel, the whole runner is a smudge at that size. To swap a photo, keep the file names and sizes or update the `srcset`/`width`/`height`
 attributes. The Facebook reviews load only after the visitor clicks "Näita arvustusi"; their list and measured card
 heights are in `FB_REVIEWS` in the page script. The Facebook page feed near the footer (`FB_PAGE_URL`) loads by
 itself once the visitor scrolls within 300 px of it (`FB_PAGE_PRELOAD`); until then nothing is requested from Facebook.
