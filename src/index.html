@@ -948,9 +948,9 @@
     </section>
 
     <!-- ============================================================
-         SECTION 9B — FACEBOOK PAGE FEED (loads when scrolled near)
+         SECTION 9B — FACEBOOK PAGE FEED (click-to-load)
          Page address from the client's own site (nobenael.ee). Nothing is requested from Facebook
-         until the visitor scrolls close to this section; the loader is FB_PAGE_URL in the script below.
+         until the visitor presses "Näita postitusi"; the loader is FB_PAGE_URL in the script below.
          ============================================================ -->
     <section id="facebook" class="section-y border-t border-hairline bg-cream" aria-labelledby="facebook-title">
       <div class="container-x">
@@ -963,13 +963,22 @@
           </div>
 
           <div id="fb-page-feed" class="lg:col-span-7" data-reveal>
-            <div id="fb-page-frame" class="relative mx-auto min-h-[640px] max-w-[500px]" aria-busy="true">
+            <div id="fb-page-consent" class="mx-auto flex max-w-[500px] flex-col items-start gap-5 rounded-xl border border-line bg-white p-6 sm:p-8">
+              <div class="flex items-start gap-4">
+                <span class="icon-tile"><svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-message"/></svg></span>
+                <div>
+                  <h3 class="font-display text-[17px] font-bold text-ink">Viimased postitused Facebookis</h3>
+                  <p class="mt-1.5 text-sm leading-[1.55] text-body">Postitused kuvatakse otse Facebookist. Kui need avad, laadib leht sisu Facebooki serverist ja Facebook võib Sinu brauserisse küpsiseid salvestada.</p>
+                </div>
+              </div>
+              <button type="button" id="fb-page-load" class="btn btn-outline">Näita postitusi</button>
+            </div>
+            <div id="fb-page-frame" class="relative mx-auto min-h-[640px] max-w-[500px] outline-none" aria-busy="true" hidden>
               <div id="fb-page-placeholder" class="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-lg border border-line bg-white p-6 text-center">
                 <span class="icon-tile"><svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-message"/></svg></span>
                 <p class="text-sm text-body">Laadin Facebooki postitusi…</p>
               </div>
             </div>
-            <p class="mx-auto mt-3 max-w-[500px] text-xs leading-[1.5] text-muted">Postitused kuvatakse otse Facebookist. Facebook võib Sinu brauserisse küpsiseid salvestada.</p>
           </div>
         </div>
       </div>
@@ -1048,13 +1057,83 @@
           <svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-x"/></svg>
         </button>
       </div>
-      <div class="mt-4 space-y-3 text-[15px] leading-[1.6]">
-        <p>Hinnapäringu vormi kaudu saadetud andmeid (telefoninumber, e-posti aadress ja töö kirjeldus) kasutab NOBE NAEL OÜ Sinu päringule vastamiseks ja hinnapakkumise koostamiseks.</p>
-        <p>Vastutav töötleja: NOBE NAEL OÜ, registrikood <span class="whitespace-nowrap tabular-nums">14071179</span>, Tartumaa, Tartu. Andmetega seotud küsimustes kirjuta <a href="mailto:info@nobenael.ee" class="font-semibold text-ink underline underline-offset-2">info@nobenael.ee</a>.</p>
-        <div class="flex gap-3 rounded-lg border border-dashed border-signal-edge/60 bg-cream p-4 text-sm text-ink" data-missing-asset="privacy-policy">
-          <svg class="ic mt-0.5 h-[18px] w-[18px] text-ochre" aria-hidden="true"><use href="#i-alert"/></svg>
-          <p><strong class="font-semibold">Enne avaldamist:</strong> [MISSING_ASSET: Lisa kehtiv privaatsuspoliitika tekst]</p>
-        </div>
+      <!-- Full GDPR policy (EU). Direct link: https://www.nobenael.ee/#privaatsus opens this dialog.
+           Retention periods follow the Veebiaju defaults (2026-12-06): have the client confirm them before go-live.
+           [MISSING_ASSET: Client may name the hosting, e-mail and form providers in section 5 once they are confirmed] -->
+      <div class="mt-2 space-y-3 text-[15px] leading-[1.6]">
+        <p class="text-sm text-muted">Viimati uuendatud: 6. detsember 2026</p>
+
+        <h3 class="pt-3 font-display text-base font-bold text-ink">1. Kes vastutab Sinu andmete eest</h3>
+        <p>Vastutav töötleja on NOBE NAEL OÜ (registrikood <span class="whitespace-nowrap tabular-nums">14071179</span>, KMKR <span class="whitespace-nowrap tabular-nums">EE102001460</span>), Tartumaa, Tartu. Andmekaitse küsimustes kirjuta <a href="mailto:info@nobenael.ee" class="font-semibold text-ink underline underline-offset-2">info@nobenael.ee</a> või helista <a href="tel:+3725253875" class="whitespace-nowrap font-semibold tabular-nums text-ink underline underline-offset-2">525 3875</a>.</p>
+        <p>Andmeid töötleme kooskõlas isikuandmete kaitse üldmäärusega (EL) 2016/679 (IKÜM) ja isikuandmete kaitse seadusega.</p>
+
+        <h3 class="pt-3 font-display text-base font-bold text-ink">2. Milliseid andmeid kogume</h3>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="font-semibold text-ink">Hinnapäringu vormist:</strong> teenuse tüüp, soovitud pakett, marsruut või töö asukoht, korrused ja lift, soovitud kuupäev, telefon, e-post ja lisainfo töö kohta.</li>
+          <li><strong class="font-semibold text-ink">Tellimuse ja suhtluse käigus:</strong> nimi, kontaktandmed, lähte- ja sihtaadress, veetavate esemete kirjeldus, kokkulepitud aeg, arveldusandmed ning e-kirjade ja kõnede sisu.</li>
+          <li><strong class="font-semibold text-ink">Veebilehe külastamisel:</strong> veebiserver salvestab tehnilised andmed (IP-aadress, brauseri tüüp, avatud aadress ja aeg), mis on vajalikud lehe toimimiseks ja turvalisuseks.</li>
+        </ul>
+        <p>Tärniga väljad on vajalikud, et saaksime pakkumise teha; muud väljad on vabatahtlikud.</p>
+
+        <h3 class="pt-3 font-display text-base font-bold text-ink">3. Milleks ja mis alusel andmeid kasutame</h3>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="font-semibold text-ink">Hinnapäringule vastamine ja pakkumise koostamine</strong> — lepingueelsed toimingud Sinu taotlusel (IKÜM art 6 lg 1 p b).</li>
+          <li><strong class="font-semibold text-ink">Veo, kolimise või muu tellitud töö tegemine ja sellega seotud suhtlus</strong> — lepingu täitmine (art 6 lg 1 p b).</li>
+          <li><strong class="font-semibold text-ink">Arveldamine ja raamatupidamine</strong> — juriidiline kohustus (art 6 lg 1 p c).</li>
+          <li><strong class="font-semibold text-ink">Veebilehe toimimine ja turvalisus</strong> — õigustatud huvi (art 6 lg 1 p f).</li>
+          <li><strong class="font-semibold text-ink">Nõuete lahendamine (nt kahjujuhtum veo ajal)</strong> — õigustatud huvi (art 6 lg 1 p f).</li>
+          <li><strong class="font-semibold text-ink">Facebooki sisu kuvamine</strong> — vt punkt 4.</li>
+        </ul>
+        <p>Vormi kinnitusruuduga kinnitad, et oled selle poliitikaga tutvunud. Me ei tee Sinu kohta automatiseeritud otsuseid ega profiilianalüüsi. Õigustatud huvil põhinevale töötlemisele võid igal ajal vastu vaielda (punkt 8).</p>
+
+        <h3 class="pt-3 font-display text-base font-bold text-ink">4. Küpsised ja Facebook</h3>
+        <p>Veebileht ise küpsiseid ei kasuta ning analüütika- ja reklaamikoode lehel ei ole. Kirjastiilid ja pildid laaditakse meie enda serverist.</p>
+        <p>Lehel on kaks Facebooki elementi, mille sisu laaditakse Meta Platforms Ireland Ltd serverist alles siis, kui vajutad vastavat nuppu:</p>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="font-semibold text-ink">Klientide arvustused</strong> — nupp „Näita arvustusi“;</li>
+          <li><strong class="font-semibold text-ink">Facebooki postitused</strong> lehe lõpus — nupp „Näita postitusi“.</li>
+        </ul>
+        <p>Enne nupu vajutamist Facebookist midagi ei laadita. Nupu vajutamisega annad nõusoleku (IKÜM art 6 lg 1 p a), et leht laadib sisu Facebookist. Nõusolek kehtib selle lehe avamise ajaks: lehe uuesti avamisel Facebooki sisu ei kuvata, kuni vajutad nuppu uuesti.</p>
+        <p>Laadimisel saab Meta Sinu IP-aadressi, brauseri andmed ja selle lehe aadressi ning võib salvestada Sinu brauserisse küpsiseid, eriti kui oled Facebooki sisse logitud. Andmete kogumise ja Metale edastamise eest vastutame koos Metaga; edasist töötlemist teeb Meta oma <a href="https://www.facebook.com/privacy/policy/" class="font-semibold text-ink underline underline-offset-2" target="_blank" rel="noopener">privaatsuspoliitika</a> alusel.</p>
+
+        <h3 class="pt-3 font-display text-base font-bold text-ink">5. Kellele andmeid edastame</h3>
+        <p>Me ei müü Sinu andmeid. Andmeid näevad NOBE NAEL OÜ töötajad, kes vajavad neid töö tegemiseks, ning meie teenusepakkujad:</p>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li>veebimajutuse pakkuja (veebileht ja serveri logid);</li>
+          <li>e-posti teenuse pakkuja (päringud ja kirjavahetus);</li>
+          <li>vormiteenuse pakkuja, kes edastab hinnapäringu meie e-postile;</li>
+          <li>Meta Platforms Ireland Ltd (Facebooki sisu, vt punkt 4).</li>
+        </ul>
+        <p>Riigiasutustele avaldame andmeid ainult seaduses sätestatud juhtudel. Kui teenusepakkuja töötleb andmeid väljaspool Euroopa Majanduspiirkonda (nt USA-s), toimub edastamine EL–USA andmekaitseraamistiku (Data Privacy Framework) või Euroopa Komisjoni standardlepingutingimuste alusel.</p>
+
+        <h3 class="pt-3 font-display text-base font-bold text-ink">6. Kui kaua andmeid säilitame</h3>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="font-semibold text-ink">Hinnapäringud, millest tellimust ei tule:</strong> 24 kuud pärast viimast suhtlust.</li>
+          <li><strong class="font-semibold text-ink">Tellimuse ja suhtluse andmed:</strong> töö ajal ja 24 kuud pärast selle lõppu.</li>
+          <li><strong class="font-semibold text-ink">Arved ja raamatupidamise algdokumendid:</strong> 7 aastat (raamatupidamise seadus).</li>
+          <li><strong class="font-semibold text-ink">Veebiserveri logid:</strong> lühiajaliselt, veebimajutuse pakkuja tingimuste järgi.</li>
+        </ul>
+        <p>Kui andmeid on vaja kauem õigusnõude lahendamiseks või seadus nõuab pikemat säilitamist, säilitame neid selle aja lõpuni ja kustutame seejärel.</p>
+
+        <h3 class="pt-3 font-display text-base font-bold text-ink">7. Kuidas andmeid kaitseme</h3>
+        <p>Veebileht kasutab krüpteeritud HTTPS-ühendust ja andmetele on ligipääs ainult neil, kes vajavad neid Sinu päringu või tellimuse täitmiseks. Kui turvaintsident võib ohustada Sinu õigusi, teavitame Andmekaitse Inspektsiooni 72 tunni jooksul ja vajadusel ka Sind.</p>
+
+        <h3 class="pt-3 font-display text-base font-bold text-ink">8. Sinu õigused</h3>
+        <p>Sul on õigus:</p>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li>saada teada, kas ja milliseid andmeid me Sinu kohta töötleme, ja saada neist koopia;</li>
+          <li>nõuda ebaõigete või puudulike andmete parandamist;</li>
+          <li>nõuda andmete kustutamist;</li>
+          <li>nõuda andmete töötlemise piiramist;</li>
+          <li>esitada vastuväide töötlemisele, mis põhineb meie õigustatud huvil;</li>
+          <li>saada enda esitatud andmed masinloetaval kujul ja lasta need edastada teisele vastutavale töötlejale;</li>
+          <li>võtta nõusolek igal ajal tagasi, ilma et see mõjutaks varasema töötlemise seaduslikkust.</li>
+        </ul>
+        <p>Taotluse saad saata aadressile <a href="mailto:info@nobenael.ee" class="font-semibold text-ink underline underline-offset-2">info@nobenael.ee</a>. Vastame tasuta ja hiljemalt ühe kuu jooksul; võime paluda Sul isikut tõendada, et andmed ei satuks valedesse kätesse.</p>
+        <p>Kui leiad, et rikume Sinu õigusi, võid pöörduda Andmekaitse Inspektsiooni (Tatari 39, 10134 Tallinn, <a href="https://www.aki.ee" class="font-semibold text-ink underline underline-offset-2" target="_blank" rel="noopener">www.aki.ee</a>), oma elukohariigi andmekaitseasutuse või kohtu poole.</p>
+
+        <h3 class="pt-3 font-display text-base font-bold text-ink">9. Poliitika muudatused</h3>
+        <p>Täiendame poliitikat, kui muutuvad meie teenused, teenusepakkujad või õigusaktid. Kehtiv versioon on alati sellel lehel ja selle kuupäev on poliitika alguses.</p>
       </div>
       <button type="button" class="btn btn-outline mt-6" data-close-dialog>Sulge</button>
     </div>
@@ -1493,13 +1572,12 @@
       fbList.focus({ preventScroll: true });
     });
 
-    /* ---------- Facebook page feed (loads when scrolled near) ----------
-       Page address from the client's own site (nobenael.ee). Nothing loads from Facebook until the feed is within
-       FB_PAGE_PRELOAD of the viewport, so it is ready by the time the visitor reaches it.
+    /* ---------- Facebook page feed (click-to-load) ----------
+       Page address from the client's own site (nobenael.ee). Nothing loads from Facebook until the visitor presses
+       "Näita postitusi" (the privacy policy relies on this: no Facebook request or cookie before the click).
        Facebook's page plugin renders 180–500 px wide; #fb-page-frame reserves the height so nothing jumps. */
     const FB_PAGE_URL = 'https://www.facebook.com/nobenael';
     const FB_PAGE_HEIGHT = 640;
-    const FB_PAGE_PRELOAD = '300px';
     const fbPageFrame = $('#fb-page-frame');
     function loadFbPage() {
       const width = Math.max(180, Math.min(500, Math.floor(fbPageFrame.clientWidth)));
@@ -1526,24 +1604,29 @@
       setTimeout(show, 8000); // a blocker may swallow the load event: never leave the frame invisible
       fbPageFrame.append(iframe);
     }
-    if (fbPageFrame) {
-      if ('IntersectionObserver' in window) {
-        const fbPageIO = new IntersectionObserver((entries) => {
-          if (!entries.some((entry) => entry.isIntersecting)) return;
-          fbPageIO.disconnect();
-          loadFbPage();
-        }, { rootMargin: '0px 0px ' + FB_PAGE_PRELOAD + ' 0px' });
-        fbPageIO.observe(fbPageFrame);
-      } else {
-        loadFbPage();
-      }
-    }
+    $('#fb-page-load')?.addEventListener('click', () => {
+      $('#fb-page-consent').hidden = true;
+      fbPageFrame.hidden = false;
+      loadFbPage();
+      fbPageFrame.tabIndex = -1;
+      fbPageFrame.focus({ preventScroll: true });
+    });
 
     const privacyDialog = $('#privacy-dialog');
     document.addEventListener('click', (e) => {
       const trigger = e.target.closest('[data-open-privacy]');
       if (trigger) openDialog(privacyDialog, trigger);
     });
+    // Direct link to the policy: …/#privaatsus opens the dialog; closing it drops the hash so the link works again.
+    function openPrivacyFromHash() {
+      if (location.hash !== '#privaatsus' || privacyDialog.open) return;
+      privacyDialog.addEventListener('close', () => {
+        if (location.hash === '#privaatsus') history.replaceState(null, '', location.pathname + location.search);
+      }, { once: true });
+      openDialog(privacyDialog);
+    }
+    window.addEventListener('hashchange', openPrivacyFromHash);
+    openPrivacyFromHash();
 
     /* ---------- FAQ accordion ---------- */
     $$('[data-accordion-trigger]').forEach((btn) => {

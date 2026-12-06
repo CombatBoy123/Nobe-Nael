@@ -33,10 +33,14 @@ skip it. The quote form there is still the mock: it shows the confirmation but s
 
 1. Replace the mock `submitQuote()` in `src/index.html` (search `INTEGRATION_SLOT: Form Backend`) with a real
    endpoint, and delete its `console.info` line: it prints the visitor's contact details.
-2. Resolve the remaining `[MISSING_ASSET: …]` in `src/index.html`: privacy policy text, whether the
-   van is included in the loader hourly rates, social links, and ideally vector (SVG) versions of the logo and mascot.
+2. Resolve the remaining `[MISSING_ASSET: …]` in `src/index.html`: whether the van is included in the loader
+   hourly rates, social links, and ideally vector (SVG) versions of the logo and mascot.
 3. Have the client confirm the copy flagged during the build (insurance wording, "Levinuim valik", "+ km").
-4. The site is assumed to live at `https://www.nobenael.ee/` (og:image and JSON-LD use absolute URLs). Change them if not.
+4. Have the client confirm the privacy policy (the `#privacy-dialog` in `src/index.html`; direct link
+   `https://www.nobenael.ee/#privaatsus`): the retention periods, and optionally name the hosting, e-mail and form
+   providers in section 5. Section 4 says the Facebook reviews and page feed load only on click: if that changes,
+   or analytics or another third-party service is added, update the policy and its date.
+5. The site is assumed to live at `https://www.nobenael.ee/` (og:image and JSON-LD use absolute URLs). Change them if not.
 
 ## Images
 
@@ -46,5 +50,5 @@ versions, hero in three widths). The tab icon `src/favicon.ico` (16/32/48 px, ro
 (180 px, square: iOS rounds it) are the mascot from the same PDF on brand yellow `#FACC15`, with the figure filled
 white; the 16 px size shows only his head and parcel, the whole runner is a smudge at that size. To swap a photo, keep the file names and sizes or update the `srcset`/`width`/`height`
 attributes. The Facebook reviews load only after the visitor clicks "Näita arvustusi"; their list and measured card
-heights are in `FB_REVIEWS` in the page script. The Facebook page feed near the footer (`FB_PAGE_URL`) loads by
-itself once the visitor scrolls within 300 px of it (`FB_PAGE_PRELOAD`); until then nothing is requested from Facebook.
+heights are in `FB_REVIEWS` in the page script. The Facebook page feed near the footer (`FB_PAGE_URL`) loads only
+after the visitor clicks "Näita postitusi"; until then nothing is requested from Facebook.
