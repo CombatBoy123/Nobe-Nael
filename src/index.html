@@ -644,10 +644,6 @@
         <!-- [INTEGRATION_SLOT: Facebook reviews] Load on scroll (user decision 2026-12-06): the posts load from Facebook when the
              visitor comes within 400 px of this block; privacy policy section 4 describes this. The post list lives in FB_REVIEWS below. -->
         <div id="integration-reviews-feed" class="mt-10" data-reveal>
-          <p class="mb-6 flex max-w-[70ch] gap-2.5 text-sm leading-[1.55] text-muted">
-            <svg class="ic mt-0.5 h-[18px] w-[18px] shrink-0 text-ink" aria-hidden="true"><use href="#i-info"/></svg>
-            <span>Arvustused kuvatakse otse Facebookist: nende laadimisel võib Facebook Sinu brauserisse küpsiseid salvestada. Loe lähemalt <button type="button" class="font-semibold text-ink underline underline-offset-2" data-open-privacy>privaatsuspoliitikast</button>.</span>
-          </p>
           <ul id="fb-reviews-list" class="-mx-2 columns-1 gap-6 sm:mx-0 lg:columns-2 xl:columns-3" aria-label="Facebooki arvustused"></ul>
         </div>
       </div>
@@ -947,9 +943,9 @@
     </section>
 
     <!-- ============================================================
-         SECTION 9B — FACEBOOK PAGE FEED (click-to-load)
-         Page address from the client's own site (nobenael.ee). Nothing is requested from Facebook
-         until the visitor presses "Näita postitusi"; the loader is FB_PAGE_URL in the script below.
+         SECTION 9B — FACEBOOK PAGE FEED (load on scroll, user decision 2026-12-06)
+         Page address from the client's own site (nobenael.ee). Loads when the visitor comes within 400 px;
+         the loader is FB_PAGE_URL in the script below.
          ============================================================ -->
     <section id="facebook" class="section-y border-t border-hairline bg-cream" aria-labelledby="facebook-title">
       <div class="container-x">
@@ -962,17 +958,7 @@
           </div>
 
           <div id="fb-page-feed" class="lg:col-span-7" data-reveal>
-            <div id="fb-page-consent" class="mx-auto flex max-w-[500px] flex-col items-start gap-5 rounded-xl border border-line bg-white p-6 sm:p-8">
-              <div class="flex items-start gap-4">
-                <span class="icon-tile"><svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-message"/></svg></span>
-                <div>
-                  <h3 class="font-display text-[17px] font-bold text-ink">Viimased postitused Facebookis</h3>
-                  <p class="mt-1.5 text-sm leading-[1.55] text-body">Postitused kuvatakse otse Facebookist. Kui need avad, laadib leht sisu Facebooki serverist ja Facebook võib Sinu brauserisse küpsiseid salvestada.</p>
-                </div>
-              </div>
-              <button type="button" id="fb-page-load" class="btn btn-outline">Näita postitusi</button>
-            </div>
-            <div id="fb-page-frame" class="relative mx-auto min-h-[640px] max-w-[500px] outline-none" aria-busy="true" hidden>
+            <div id="fb-page-frame" class="relative mx-auto min-h-[640px] max-w-[500px]" aria-busy="true">
               <div id="fb-page-placeholder" class="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-lg border border-line bg-white p-6 text-center">
                 <span class="icon-tile"><svg class="ic h-5 w-5" aria-hidden="true"><use href="#i-message"/></svg></span>
                 <p class="text-sm text-body">Laadin Facebooki postitusi…</p>
@@ -1087,14 +1073,14 @@
 
         <h3 class="pt-3 font-display text-base font-bold text-ink">4. Küpsised ja Facebook</h3>
         <p>Veebileht ise küpsiseid ei kasuta ning analüütika- ja reklaamikoode lehel ei ole. Kirjastiilid ja pildid laaditakse meie enda serverist.</p>
-        <!-- [MISSING_ASSET: Have the client (ideally a lawyer) confirm the legal basis for loading the reviews on scroll.
+        <!-- [MISSING_ASSET: Have the client (ideally a lawyer) confirm the legal basis for loading the Facebook reviews and feed on scroll.
              Facebook cookies usually need consent; the click-to-load version relied on the click as consent.] -->
-        <p>Lehel on kaks Facebooki elementi, mille sisu laaditakse Meta Platforms Ireland Ltd serverist:</p>
+        <p>Lehel on kaks Facebooki elementi, mille sisu laaditakse Meta Platforms Ireland Ltd serverist automaatselt, kui kerid lehel nendeni:</p>
         <ul class="list-disc space-y-1.5 pl-5">
-          <li><strong class="font-semibold text-ink">Klientide arvustused</strong> — laaditakse automaatselt, kui kerid lehel arvustuste jaotiseni. Alus: meie õigustatud huvi näidata klientide tagasisidet (IKÜM art 6 lg 1 p f);</li>
-          <li><strong class="font-semibold text-ink">Facebooki postitused</strong> lehe lõpus — laaditakse alles siis, kui vajutad nuppu „Näita postitusi“. Nupu vajutamisega annad nõusoleku (art 6 lg 1 p a), mis kehtib selle lehe avamise ajaks.</li>
+          <li><strong class="font-semibold text-ink">Klientide arvustused</strong>;</li>
+          <li><strong class="font-semibold text-ink">Facebooki postitused</strong> lehe lõpus.</li>
         </ul>
-        <p>Kui Sa arvustuste jaotiseni ei keri ega vajuta nuppu „Näita postitusi“, ei laadita Facebookist midagi.</p>
+        <p>Alus on meie õigustatud huvi näidata klientide tagasisidet ja oma tehtud töid (IKÜM art 6 lg 1 p f). Kui Sa nende jaotisteni ei keri, ei laadita Facebookist midagi.</p>
         <p>Laadimisel saab Meta Sinu IP-aadressi, brauseri andmed ja selle lehe aadressi ning võib salvestada Sinu brauserisse küpsiseid, eriti kui oled Facebooki sisse logitud. Andmete kogumise ja Metale edastamise eest vastutame koos Metaga; edasist töötlemist teeb Meta oma <a href="https://www.facebook.com/privacy/policy/" class="font-semibold text-ink underline underline-offset-2" target="_blank" rel="noopener">privaatsuspoliitika</a> alusel.</p>
 
         <h3 class="pt-3 font-display text-base font-bold text-ink">5. Kellele andmeid edastame</h3>
@@ -1595,9 +1581,9 @@
       loadFbReviews();
     }
 
-    /* ---------- Facebook page feed (click-to-load) ----------
-       Page address from the client's own site (nobenael.ee). Nothing loads from Facebook until the visitor presses
-       "Näita postitusi" (the privacy policy relies on this: no Facebook request or cookie before the click).
+    /* ---------- Facebook page feed (load on scroll) ----------
+       Page address from the client's own site (nobenael.ee). Loads when the visitor comes within 400 px
+       (privacy policy section 4 says so; update it if this changes).
        Facebook's page plugin renders 180–500 px wide; #fb-page-frame reserves the height so nothing jumps. */
     const FB_PAGE_URL = 'https://www.facebook.com/nobenael';
     const FB_PAGE_HEIGHT = 640;
@@ -1627,13 +1613,14 @@
       setTimeout(show, 8000); // a blocker may swallow the load event: never leave the frame invisible
       fbPageFrame.append(iframe);
     }
-    $('#fb-page-load')?.addEventListener('click', () => {
-      $('#fb-page-consent').hidden = true;
-      fbPageFrame.hidden = false;
+    if (fbPageFrame && 'IntersectionObserver' in window) {
+      const fbPageIO = new IntersectionObserver((entries) => {
+        if (entries.some((en) => en.isIntersecting)) { fbPageIO.disconnect(); loadFbPage(); }
+      }, { rootMargin: '400px 0px' });
+      fbPageIO.observe(fbPageFrame);
+    } else if (fbPageFrame) {
       loadFbPage();
-      fbPageFrame.tabIndex = -1;
-      fbPageFrame.focus({ preventScroll: true });
-    });
+    }
 
     const privacyDialog = $('#privacy-dialog');
     document.addEventListener('click', (e) => {

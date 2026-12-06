@@ -38,7 +38,7 @@ skip it. The quote form there is still the mock: it shows the confirmation but s
 3. Have the client confirm the copy flagged during the build (insurance wording, "Levinuim valik", "+ km").
 4. Have the client confirm the privacy policy (the `#privacy-dialog` in `src/index.html`; direct link
    `https://www.nobenael.ee/#privaatsus`): the retention periods, and optionally name the hosting, e-mail and form
-   providers in section 5. Section 4 says the Facebook reviews load on scroll and the page feed only on click (confirm the legal basis for the reviews): if that changes,
+   providers in section 5. Section 4 says the Facebook reviews and page feed load on scroll (confirm the legal basis): if that changes,
    or analytics or another third-party service is added, update the policy and its date.
 5. The site is assumed to live at `https://www.nobenael.ee/` (og:image and JSON-LD use absolute URLs). Change them if not.
 
@@ -50,5 +50,5 @@ versions, hero in three widths). The tab icon `src/favicon.ico` (16/32/48 px, ro
 (180 px, square: iOS rounds it) are the mascot from the same PDF on brand yellow `#FACC15`, with the figure filled
 white; the 16 px size shows only his head and parcel, the whole runner is a smudge at that size. To swap a photo, keep the file names and sizes or update the `srcset`/`width`/`height`
 attributes. The Facebook reviews load when the visitor scrolls within 400 px of them; their list and measured card
-heights are in `FB_REVIEWS` in the page script. The Facebook page feed near the footer (`FB_PAGE_URL`) loads only
-after the visitor clicks "Näita postitusi"; until then nothing is requested from Facebook.
+heights are in `FB_REVIEWS` in the page script. The Facebook page feed near the footer (`FB_PAGE_URL`) also loads
+on scroll (within 400 px); until the visitor gets near either, nothing is requested from Facebook.
