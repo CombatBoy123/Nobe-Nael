@@ -23,9 +23,10 @@ const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
 rmSync(distDir, { recursive: true, force: true });
 mkdirSync(distDir, { recursive: true });
 
-// 2. Fonts and images
+// 2. Fonts, images and the Apache cache/compression rules
 const fonts = copyFonts(join(distDir, 'fonts'));
 cpSync(join(srcDir, 'img'), join(distDir, 'img'), { recursive: true });
+cpSync(join(srcDir, '.htaccess'), join(distDir, '.htaccess'));
 
 // 3. Tailwind (content globs resolve from the project root)
 const tw = spawnSync(

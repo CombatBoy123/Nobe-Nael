@@ -11,7 +11,11 @@ npm run build      # writes dist/: compiled CSS inlined into index.html, fonts i
 npm run preview    # http://127.0.0.1:4420: serves dist/
 ```
 
-Deploy by uploading the contents of `dist/` (`index.html`, `fonts/`, `img/`) to any static host.
+Deploy by uploading the contents of `dist/` (`index.html`, `.htaccess`, `fonts/`, `img/`) to any static host.
+`.htaccess` is a hidden file: turn on "show hidden files" in the FTP client or file manager, or it gets left behind.
+On Apache (nobenael.ee) it sets the cache lifetimes (Expires / Cache-Control: fonts 1 year, images 30 days, the page
+itself always revalidated) and gzip; other hosts ignore it. Because images are cached for 30 days, a swapped photo
+with the same file name may stay old for returning visitors for up to a month: give it a new name to show it at once.
 
 **Demo:** https://combatboy123.github.io/Nobe-Nael/ is rebuilt by `.github/workflows/pages.yml` on every push to `main`.
 The demo build sets `SITE_NOINDEX=1`, which adds `<meta name="robots" content="noindex, nofollow">` so search engines

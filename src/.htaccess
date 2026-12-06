@@ -1,0 +1,45 @@
+# Cache and compression rules for Apache hosts (nobenael.ee runs on Apache). Other hosts ignore this file.
+# Every block sits inside <IfModule>, so a host without that module skips the block instead of answering 500.
+# build.mjs copies this file to dist/.htaccess: upload it with index.html, fonts/ and img/.
+
+# MIME types that older Apache versions do not know yet
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType image/avif .avif
+</IfModule>
+
+# Expires + Cache-Control: max-age for every file the page loads
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # The page itself: browsers revalidate it on every visit, so a new upload shows up at once
+  ExpiresByType text/html "access plus 0 seconds"
+
+  # Fonts: the same file name always holds the same font
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/font-woff2 "access plus 1 year"
+
+  # Images keep their file names when a photo is swapped, so 30 days rather than a year
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/avif "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType image/vnd.microsoft.icon "access plus 30 days"
+
+  # Separate stylesheets and scripts (the page inlines its own today)
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType application/manifest+json "access plus 7 days"
+</IfModule>
+
+# gzip for text responses; images and woff2 are compressed already.
+# AddOutputFilterByType needs mod_filter on Apache 2.4, hence the second check.
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/manifest+json application/xml image/svg+xml image/x-icon image/vnd.microsoft.icon
+  </IfModule>
+</IfModule>
